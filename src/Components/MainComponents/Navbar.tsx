@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { FiMenu, FiX, FiSearch, FiUser, FiHeart } from 'react-icons/fi';
 import { FiMap, FiCompass, FiBriefcase, FiInfo, FiMail, FiCalendar } from 'react-icons/fi';
 function Navbar() {
-    const [isOpen, setIsOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
+    const [isOpen, setIsOpen] = useState<boolean>(false);
+    const [scrolled, setScrolled] = useState<boolean>(false);
 
     useEffect(() => {
         const handleScroll = () => {
