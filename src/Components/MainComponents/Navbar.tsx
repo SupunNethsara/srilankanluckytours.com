@@ -1,0 +1,117 @@
+import { useState, useEffect } from 'react';
+import { FiMenu, FiX, FiSearch, FiUser, FiHeart } from 'react-icons/fi';
+import { FiMap, FiCompass, FiBriefcase, FiInfo, FiMail, FiCalendar } from 'react-icons/fi';
+function Navbar() {
+    const [isOpen, setIsOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setScrolled(window.scrollY > 10);
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    return (
+        <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? 'bg-black/30 backdrop-blur-sm' : 'bg-transparent'}`}>
+            <div className="container mx-auto px-4 py-3">
+                <div className="flex items-center justify-between">
+                    <div className="flex items-center">
+                        <a href="#" className="text-2xl font-bold text-white">
+                            <span className="text-blue-400">Travel</span>Ease
+                        </a>
+                    </div>
+
+                    <div style={{ fontFamily: 'Lato, sans-serif' }} className="hidden md:flex items-center space-x-8">
+                        <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">Destinations</a>
+                        <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">Experiences</a>
+                        <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">Packages</a>
+                        <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">About</a>
+                        <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">Contact</a>
+                    </div>
+
+                    <div className="hidden md:flex items-center space-x-6">
+                        <button className="text-white hover:text-blue-300 transition-colors">
+                            <FiSearch className="w-5 h-5" />
+                        </button>
+                        <button className="text-white hover:text-blue-300 transition-colors">
+                            <FiHeart className="w-5 h-5" />
+                        </button>
+                        <button className="text-white hover:text-blue-300 transition-colors">
+                            <FiUser className="w-5 h-5" />
+                        </button>
+                        <button className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-full font-medium transition-colors">
+                            Book Now
+                        </button>
+                    </div>
+
+                    <div className="md:hidden flex items-center">
+                        <button
+                            onClick={() => setIsOpen(!isOpen)}
+                            className="text-white focus:outline-none"
+                        >
+                            {isOpen ? <FiX className="w-6 h-6" /> : <FiMenu className="w-6 h-6" />}
+                        </button>
+                    </div>
+                </div>
+
+                <div className={`md:hidden fixed inset-0 z-50 ${isOpen ? 'opacity-100 visible' : 'opacity-0 invisible'} transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]`}>
+                    <div
+                        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+                        onClick={() => setIsOpen(false)}
+                    />
+
+                    <div className={`absolute top-20 right-4 w-[calc(100%-2rem)] max-w-sm bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 ${isOpen ? 'translate-y-0' : '-translate-y-4'}`}>
+
+                        <div className="p-4 space-y-1">
+                            <a href="#" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
+                                <FiMap className="w-5 h-5 opacity-70" />
+                                <span>Destinations</span>
+                            </a>
+                            <a href="#" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
+                                <FiCompass className="w-5 h-5 opacity-70" />
+                                <span>Experiences</span>
+                            </a>
+                            <a href="#" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
+                                <FiBriefcase className="w-5 h-5 opacity-70" />
+                                <span>Packages</span>
+                            </a>
+                            <a href="#" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
+                                <FiInfo className="w-5 h-5 opacity-70" />
+                                <span>About</span>
+                            </a>
+                            <a href="#" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
+                                <FiMail className="w-5 h-5 opacity-70" />
+                                <span>Contact</span>
+                            </a>
+                        </div>
+
+                        <div className="border-t border-white/10 mx-4" />
+
+                        <div className="p-4">
+                            <div className="flex justify-center space-x-6 pb-4">
+                                <button className="text-white hover:text-blue-300 transition-colors p-2">
+                                    <FiSearch className="w-5 h-5" />
+                                </button>
+                                <button className="text-white hover:text-blue-300 transition-colors p-2">
+                                    <FiHeart className="w-5 h-5" />
+                                </button>
+                                <button className="text-white hover:text-blue-300 transition-colors p-2">
+                                    <FiUser className="w-5 h-5" />
+                                </button>
+                            </div>
+
+                            <button className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-6 py-3 rounded-full font-medium transition-all shadow-lg hover:shadow-blue-500/20 flex items-center justify-center gap-2">
+                                <FiCalendar className="w-5 h-5" />
+                                <span>Book Now</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    );
+}
+
+export default Navbar;
