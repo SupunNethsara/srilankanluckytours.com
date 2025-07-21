@@ -141,13 +141,13 @@ function HomeHero() {
       <>
       <div
         ref={scrollRef}
-        className={`relative h-[100svh] ${slides[activeSlide].bgImage} bg-cover bg-center transition-all duration-1000 ease-in-out`}
+        className={`relative h-[100svh] ${slides[activeSlide].bgImage} bg-cover bg-center transition-all duration-1000 ease-in-out bg-fixed`}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
       >
         <div className="absolute inset-0 bg-black/60"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_rgba(0,0,0,0.7)_50%)]"></div>
+        <div className="md:absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_rgba(0,0,0,0.7)_50%)]"></div>
 
         <motion.div
           initial="hidden"

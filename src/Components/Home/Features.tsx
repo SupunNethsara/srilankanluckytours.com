@@ -36,7 +36,7 @@ function Features() {
 
     return (
         <section
-            className="relative py-20 px-4 sm:px-6 lg:px-8 min-h-[700px] overflow-hidden"
+            className=" relative py-20 px-4 sm:px-6 lg:px-8 min-h-[500px] overflow-hidden"
             id="features"
         >
             <div
@@ -72,7 +72,7 @@ function Features() {
                     </div>
                 </div>
 
-                <div className="lg:w-3/5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className=" m-8 lg:w-3/5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {features.map((feature, index) => (
                         <div
                             key={index}
