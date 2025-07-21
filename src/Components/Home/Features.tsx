@@ -1,3 +1,6 @@
+import { motion } from 'framer-motion';
+import { useInView } from 'react-intersection-observer';
+
 function Features() {
     const features = [
         {
@@ -33,11 +36,56 @@ function Features() {
             description: "Simple, fast booking process with 24/7 customer support available."
         }
     ];
+    const container = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.2,
+                delayChildren: 0.3
+            }
+        }
+    };
+
+    const item = {
+        hidden: { y: 20, opacity: 0 },
+        visible: {
+            y: 0,
+            opacity: 1,
+            transition: {
+                duration: 0.5,
+                ease: "easeOut" as const
+            }
+        }
+    };
+
+    const fadeInUp = {
+        hidden: { y: 30, opacity: 0 },
+        visible: {
+            y: 0,
+            opacity: 1,
+            transition: {
+                duration: 0.6,
+                ease: "easeOut" as const
+            }
+        }
+    };
+
+    const [ref, inView] = useInView({
+        triggerOnce: true,
+        threshold: 0.1
+    });
+
+    const [featuresRef, featuresInView] = useInView({
+        triggerOnce: true,
+        threshold: 0.1
+    });
 
     return (
         <section
-            className=" relative py-20 px-4 sm:px-6 lg:px-8 min-h-[500px] overflow-hidden"
+            className="relative py-20 px-4 sm:px-6 lg:px-8 min-h-[500px] overflow-hidden"
             id="features"
+            ref={ref}
         >
             <div
                 className="absolute inset-0 bg-cover bg-center z-0 bg-fixed"
@@ -46,21 +94,28 @@ function Features() {
                 <div className="absolute inset-0 bg-gradient-to-b from-black/80 to-black/60"></div>
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_rgba(0,0,0,0.7)_70%)]"></div>
             </div>
-
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
                 <div className="absolute top-1/4 left-1/4 w-32 h-32 rounded-full bg-blue-500/10 blur-3xl animate-float-slow"></div>
                 <div className="absolute top-1/3 right-1/4 w-40 h-40 rounded-full bg-amber-400/10 blur-3xl animate-float-medium"></div>
                 <div className="absolute bottom-1/4 right-1/3 w-28 h-28 rounded-full bg-emerald-400/10 blur-3xl animate-float-fast"></div>
             </div>
 
-            <div className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 lg:gap-16">
-                <div className="lg:w-2/5 flex flex-col justify-center">
-                    <div className="flex items-center text-lg font-medium text-blue-400 mb-3">
-                        <span className="inline-block w-8 h-[2px] bg-blue-400 mr-3"></span>
+            <motion.div
+                className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 lg:gap-16"
+                initial="hidden"
+                animate={inView ? "visible" : "hidden"}
+                variants={container}
+            >
+                <motion.div
+                    className="lg:w-2/5 flex flex-col justify-center"
+                    variants={fadeInUp}
+                >
+                    <div className="flex items-center text-lg font-medium text-yellow-400 mb-3">
+                        <span className="inline-block w-8 h-[2px] bg-yellow-400 mr-3"></span>
                         Best Features
                     </div>
                     <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
-                        We Provide You <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Best Travel</span> Options
+                        We Provide You <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-amber-200">Best Travel</span> Options
                     </h2>
                     <p className="text-gray-300 text-lg md:text-xl mb-8 max-w-lg">
                         Discover the world with our seamless travel experiences designed for modern explorers.
@@ -70,15 +125,21 @@ function Features() {
                         <div className="absolute -left-10 -bottom-10 w-32 h-32 border-2 border-blue-400/30 rounded-full animate-pulse-slow"></div>
                         <div className="absolute -left-14 -bottom-14 w-40 h-40 border-2 border-blue-400/20 rounded-full animate-pulse-medium"></div>
                     </div>
-                </div>
-
-                <div className=" m-8 lg:w-3/5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                </motion.div>
+                <motion.div
+                    className="m-8 lg:w-3/5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                    ref={featuresRef}
+                    initial="hidden"
+                    animate={featuresInView ? "visible" : "hidden"}
+                    variants={container}
+                >
                     {features.map((feature, index) => (
-                        <div
+                        <motion.div
                             key={index}
                             className="relative group"
+                            variants={item}
                         >
-                            <span className="absolute -top-5 -left-5 w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 text-white flex items-center justify-center text-xl font-bold z-10 transition-all duration-500 group-hover:from-amber-400 group-hover:to-amber-600 group-hover:shadow-lg group-hover:shadow-amber-400/30">
+                            <span className="absolute -top-5 -left-5 w-16 h-16 rounded-full bg-white/5 backdrop-blur-lg text-white flex items-center justify-center text-xl font-bold z-10 transition-all duration-500 group-hover:from-amber-400 group-hover:to-amber-600 group-hover:shadow-lg group-hover:shadow-amber-400/30">
                                 {feature.number}
                                 <span className="absolute inset-0 overflow-hidden rounded-full">
                                     <span className="absolute top-0 left-0 w-1/2 h-full bg-white/20 transform -skew-x-12 -translate-x-[150%] group-hover:animate-shine"></span>
@@ -86,10 +147,9 @@ function Features() {
                             </span>
 
                             <div className="relative h-full bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 transition-all duration-500 group-hover:border-blue-400/50 group-hover:bg-gradient-to-br from-blue-600/20 to-blue-800/20 group-hover:shadow-xl group-hover:shadow-blue-500/10 overflow-hidden">
+                                <div className="md:absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(56,182,255,0.2)_0%,_transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-                                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(56,182,255,0.2)_0%,_transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-                                <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500/10 to-blue-700/10 text-blue-400 group-hover:text-white group-hover:from-blue-400 group-hover:to-blue-600 transition-all duration-500">
+                                <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center rounded-2xl bg-gradient-to-br from-white to-amber-200  group-hover:text-white group-hover:from-yellow-400 group-hover:to-yellow-600 transition-all duration-500">
                                     {feature.icon}
                                 </div>
 
@@ -102,12 +162,12 @@ function Features() {
 
                                 <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-blue-400/30 rounded-tr-2xl transition-all duration-500 group-hover:border-blue-400"></div>
                             </div>
-                        </div>
+                        </motion.div>
                     ))}
-                </div>
-            </div>
+                </motion.div>
+            </motion.div>
 
-            <style >{`
+            <style>{`
                 @keyframes float-slow {
                     0%, 100% { transform: translateY(0) translateX(0); }
                     50% { transform: translateY(-20px) translateX(10px); }

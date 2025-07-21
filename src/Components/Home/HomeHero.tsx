@@ -29,7 +29,7 @@ function HomeHero() {
       cardImage: "bg-[url('elephant.jpg')]",
       bgImage: "bg-[url('ElephantBack.jpg')]",
       buttonText: "Explore Wildlife",
-      accentColor: "text-emerald-100",
+
     },
     {
       title: "Sri Lankan Beaches",
@@ -37,7 +37,7 @@ function HomeHero() {
       cardImage: "bg-[url('Island.jpg')]",
       bgImage: "bg-[url('andrei-alekseev-VVltlbkjMwQ-unsplash.jpg')]",
       buttonText: "Discover Beaches",
-      accentColor: "text-sky-100",
+
     },
     {
       title: "Cultural Heritage",
@@ -45,7 +45,7 @@ function HomeHero() {
       cardImage: "bg-[url('sigiriyacard.jpg')]",
       bgImage: "bg-[url('sigiriya.jpg')]",
       buttonText: "Explore Heritage",
-      accentColor: "text-amber-100",
+
     },
     {
       title: "Sacred Sri Lanka",
@@ -53,7 +53,7 @@ function HomeHero() {
       cardImage: "bg-[url('buddha.jpg')]",
       bgImage: "bg-[url('Worship.jpg')]",
       buttonText: "Explore Spirituality",
-      accentColor: "text-yellow-100",
+
 
     }
   ];
