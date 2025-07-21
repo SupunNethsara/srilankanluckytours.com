@@ -6,19 +6,19 @@ function About() {
   const galleryImages = [
     {
       id: 1,
-      src: "oliver-sjostrom-SDrAcUDJ-Qg-unsplash.jpg",
+      src: "https://drive.google.com/file/d/1CaACCbhnBM83TwIeuW5eVKWdupEONWaQ/view?usp=drive_link",
       alt: "Travel experience",
       className: "row-span-2",
     },
     {
       id: 2,
-      src: "jean-carlos-taravine-smith-ZQqBSypXTqY-unsplash.jpg",
+      src: "https://drive.google.com/file/d/1SoO7M4R3H-JuTGyE9mkZdM4RI7177N9A/view?usp=drive_link",
       alt: "Beautiful destination",
       className: "col-span-1",
     },
     {
       id: 3,
-      src: "farhath-firous-vo0mwCg5FJc-unsplash.jpg",
+      src: "https://drive.google.com/file/d/1nGWKTKelxOzGze9TEunJIj81npWR32xP/view?usp=drive_link",
       alt: "Happy travelers",
       className: "col-span-1",
     },
@@ -181,7 +181,7 @@ function About() {
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-700">
                   <img
-                    src="row-1-column-1.jpg"
+                    src="https://drive.google.com/file/d/1yb_Gasax65yEBIchbZc8g4WGgVTMyLKP/view?usp=drive_link"
                     alt=""
                     className="w-full h-full object-cover opacity-30"
                   />
@@ -203,7 +203,7 @@ function About() {
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-700">
                   <img
-                    src="row-1-column-2.jpg"
+                    src="https://drive.google.com/file/d/1t3xXfDkNh1InhqjquuVU0bhLC4Qb2vCP/view?usp=drive_link"
                     alt=""
                     className="w-full h-full object-cover opacity-30"
                   />
@@ -226,7 +226,7 @@ function About() {
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-700">
                   <img
-                    src="row-2-column-1.jpg"
+                    src="https://drive.google.com/file/d/1GkGO-_rgLfKwwO4fyH6YHKMLFbeOIalX/view?usp=drive_link"
                     alt=""
                     className="w-full h-full object-cover opacity-30"
                   />
@@ -248,7 +248,7 @@ function About() {
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-700">
                   <img
-                    src="row-2-column-2.jpg"
+                    src="https://drive.google.com/file/d/1tMXl5QPr3gF1zZ5d66VUf5N8I7dkrzuA/view?usp=drive_link"
                     alt=""
                     className="w-full h-full object-cover opacity-30"
                   />
