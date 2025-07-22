@@ -89,7 +89,7 @@ function Features() {
         >
             <div
                 className="absolute inset-0 bg-cover bg-center z-0 bg-fixed"
-                style={{ backgroundImage: "url(/sigiriya.jpg)" }}
+                style={{ backgroundImage: "url(https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156174/sigiriya_a2uwi8.jpg)" }}
             >
                 <div className="absolute inset-0 bg-gradient-to-b from-black/80 to-black/60"></div>
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_rgba(0,0,0,0.7)_70%)]"></div>

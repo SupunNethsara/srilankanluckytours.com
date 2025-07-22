@@ -102,7 +102,7 @@ function About() {
                     >
                         <div className="relative flex justify-center lg:justify-start min-h-[250px] md:min-h-[350px] mt-8 lg:mt-40">
                             <motion.img
-                                src="oliver-sjostrom-SDrAcUDJ-Qg-unsplash.jpg"
+                                src="https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156345/oliver-sjostrom-SDrAcUDJ-Qg-unsplash_ls01du.jpg"
                                 alt="Travel"
                                 className="w-full max-w-[280px] sm:max-w-[360px] h-[200px] sm:h-[250px] md:h-[300px] rounded-2xl shadow-xl object-cover border-4 border-white z-10 relative"
                                 whileHover={{ scale: 1.02 }}
@@ -110,7 +110,7 @@ function About() {
                             />
 
                             <motion.img
-                                src="farhath-firous-vo0mwCg5FJc-unsplash.jpg"
+                                src="https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156192/farhath-firous-vo0mwCg5FJc-unsplash_rsusxe.jpg"
                                 alt="Travel"
                                 className="hidden md:block absolute w-[200px] sm:w-[280px] h-[150px] sm:h-[200px] md:h-[250px] right-4 sm:right-20 top-16 sm:top-24 shadow-lg rounded-2xl border-4 border-white z-20"
                                 initial={{ rotate: 3 }}
@@ -119,15 +119,13 @@ function About() {
                             />
 
                             <motion.img
-                                src="visit-mirissa-beach.jpg"
+                                src="https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156206/visit-mirissa-beach_u26jbt.jpg"
                                 alt="Travel"
                                 className="hidden md:block absolute w-[150px] sm:w-[200px] h-[100px] sm:h-[150px] right-0 top-0 shadow-lg rounded-xl border-4 border-white z-30"
                                 initial={{ rotate: -6 }}
                                 whileHover={{ rotate: 0, scale: 1.05 }}
                                 transition={{ type: "spring", stiffness: 300, damping: 10 }}
                             />
-
-                            {/* Decorative elements */}
                             <motion.div
                                 className="absolute -bottom-10 -left-10 w-40 h-40 bg-blue-200 rounded-full opacity-70 z-0"
                                 initial={{ scale: 0 }}
@@ -170,10 +168,10 @@ function About() {
                                 variants={containerVariants}
                             >
                                 {[
-                                    { value: "Every", label: "Month", image: "row-1-column-1.jpg" },
-                                    { value: `${counters.travelers}+`, label: "Travelers", image: "row-1-column-2.jpg" },
-                                    { value: `${counters.destinations}+`, label: "Destinations", image: "row-2-column-1.jpg" },
-                                    { value: "24/7", label: "Support", image: "row-2-column-2.jpg" },
+                                    { value: "Every", label: "Month", image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156203/row-1-column-1_sjkwcv.jpg" },
+                                    { value: `${counters.travelers}+`, label: "Travelers", image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156224/row-1-column-2_mkcwzn.jpg" },
+                                    { value: `${counters.destinations}+`, label: "Destinations", image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156242/row-2-column-1_zzpqbm.jpg" },
+                                    { value: "24/7", label: "Support", image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156130/row-2-column-2_v3fssi.jpg" },
                                 ].map((item, index) => (
                                     <motion.div
                                         key={index}

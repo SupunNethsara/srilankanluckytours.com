@@ -26,32 +26,32 @@ function HomeHero() {
     {
       title: "Wild Life of Sri Lanka",
       description: "Sri Lanka is a biodiversity hotspot with 26 national parks. Spot leopards in Yala, elephants in Minneriya, and blue whales off Mirissa. Don't miss the UNESCO-listed Sinharaja Rainforest, home to 95% of the country's endemic birds.",
-      cardImage: "bg-[url('elephant.jpg')]",
-      bgImage: "bg-[url('ElephantBack.jpg')]",
+      cardImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156134/elephant_fvfzqn.jpg')]",
+      bgImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156350/ElephantBack_lje5gc.jpg')]",
       buttonText: "Explore Wildlife",
 
     },
     {
       title: "Sri Lankan Beaches",
       description: "With 1,600 km of coastline, Sri Lanka offers pristine beaches for every taste. Surf in Arugam Bay, relax in Unawatuna, or explore the coral reefs in Hikkaduwa. The west coast has calm waters from November to April, while the east coast shines May to September.",
-      cardImage: "bg-[url('Island.jpg')]",
-      bgImage: "bg-[url('andrei-alekseev-VVltlbkjMwQ-unsplash.jpg')]",
+      cardImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156164/Island_m9i1mp.jpg')]",
+      bgImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753158056/9635317_klnpge.jpg')]",
       buttonText: "Discover Beaches",
 
     },
     {
       title: "Cultural Heritage",
       description: "Sri Lanka's 2,500-year history includes ancient cities, rock fortresses, and sacred temples. Explore the UNESCO World Heritage sites like Sigiriya Rock Fortress, the Temple of the Tooth in Kandy, and the cave temples of Dambulla.",
-      cardImage: "bg-[url('sigiriyacard.jpg')]",
-      bgImage: "bg-[url('sigiriya.jpg')]",
+      cardImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156132/sigiriyacard_wx82qx.jpg')]",
+      bgImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156174/sigiriya_a2uwi8.jpg')]",
       buttonText: "Explore Heritage",
 
     },
     {
       title: "Sacred Sri Lanka",
       description: "Discover the spiritual heart of Sri Lanka through its ancient temples, vibrant festivals, and rich cultural traditions. From the sacred Temple of the Tooth in Kandy to the awe-inspiring Dambulla Cave Temple, experience the island's deep Buddhist heritage and colorful religious ceremonies.",
-      cardImage: "bg-[url('buddha.jpg')]",
-      bgImage: "bg-[url('Worship.jpg')]",
+      cardImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156130/buddha_fzp7ev.jpg')]",
+      bgImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156272/Worship_rmqq13.jpg')]",
       buttonText: "Explore Spirituality",
 
 
