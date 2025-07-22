@@ -88,7 +88,7 @@ function About() {
     }, [controls, inView]);
 
     return (
-        <div ref={ref} className="w-full h-auto py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-b bg-white">
+        <div ref={ref} className="w-full h-auto py-7 px-4 sm:px-6 lg:px-8 bg-gradient-to-b bg-white">
             <div className="max-w-7xl mx-auto">
                 <motion.div
                     className="flex flex-col lg:flex-row gap-12"

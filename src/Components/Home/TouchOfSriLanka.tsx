@@ -3,19 +3,21 @@ import { useInView } from 'react-intersection-observer';
 import { useState } from 'react';
 
 function TouchOfSriLanka() {
-  const [showAll, setShowAll] = useState(false);
+  const [showAll, setShowAll] = useState(true);
 
   const destinations = [
     {
-      name: "Sinharaja Rainforest",
-      description: "Explore the last remaining primary rainforest in Sri Lanka, a UNESCO World Heritage Site.",
-      image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156133/Sinharaja_bers0c.jpg"
-    },
+      name: "Trincomalee",
+      description: "Discover the beautiful beaches and historical sites of Trincomalee on the east coast of Sri Lanka.",
+      image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753163992/Trincomalee_-_SriLanka_j3sj3q.jpg"
+    }
+,
     {
-      name: "Yala National Park",
-      description: "Witness leopards, elephants, and crocodiles in their natural habitat.",
+      name: "Wilpattu National Park",
+      description: "Explore Sri Lanka’s largest national park, home to leopards, sloth bears, and rich birdlife.",
       image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156349/Tiger_d1rirk.jpg"
-    },
+    }
+    ,
     {
       name: "Adam's Peak",
       description: "Trek this sacred mountain at dawn to experience breathtaking views.",
@@ -24,7 +26,7 @@ function TouchOfSriLanka() {
     {
       name: "Mirissa Whale Watching",
       description: "Marvel at blue whales and dolphins in the Indian Ocean.",
-      image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156124/Safari_onx5zz.jpg"
+      image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753164181/Mirissa_Sri_Lanka_with_Siobhan_zwmdg6.jpg"
     },
     {
       name: "Ella Rock",
@@ -93,7 +95,7 @@ function TouchOfSriLanka() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           ref={ref}
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3">
             Discover the <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-400">Nature of Sri Lanka</span>
           </h2>
           <p className="text-md text-gray-600 max-w-2xl mx-auto">
