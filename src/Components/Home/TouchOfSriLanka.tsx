@@ -29,22 +29,22 @@ function TouchOfSriLanka() {
     {
       name: "Ella Rock",
       description: "Hike through tea plantations to reach this stunning viewpoint.",
-      image: "/EllaRock.jpeg"
+      image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753160598/Best_18_Things_to_do_in_Ella_Sri_Lanka_-_FootSteps_lk_cpvk7r.jpg"
     },
     {
       name: "Sigiriya Rock Fortress",
       description: "Ancient rock fortress with frescoes and panoramic views.",
-      image: "/Sigiriya.jpeg"
+      image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753160598/Pidurangala_Rock_Sigiriya_-_What_I_wish_I_knew_before_I_went_gpkrtb.jpg"
     },
     {
       name: "Galle Fort",
       description: "Colonial-era fort with charming streets and ocean views.",
-      image: "/GalleFort.jpeg"
+      image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753160704/Gallefort_swtvae.jpg"
     },
     {
       name: "Nine Arches Bridge",
       description: "Iconic colonial-era railway bridge amidst lush greenery.",
-      image: "/NineArches.jpeg"
+      image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753160597/Nine_Arch_Bridge_-_Ella_Sri_Lanka_sytllv.jpg"
     }
   ];
 
