@@ -146,10 +146,10 @@ function Features() {
                                 </span>
                             </span>
 
-                            <div className="relative h-full bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 transition-all duration-500 group-hover:border-blue-400/50 group-hover:bg-gradient-to-br from-blue-600/20 to-blue-800/20 group-hover:shadow-xl group-hover:shadow-blue-500/10 overflow-hidden">
+                            <div className="relative h-full bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 transition-all duration-500  group-hover:shadow-xl group-hover:shadow-blue-500/10 overflow-hidden">
                                 <div className="md:absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(56,182,255,0.2)_0%,_transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-                                <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center rounded-2xl bg-gradient-to-br from-white to-amber-200  group-hover:text-white group-hover:from-yellow-400 group-hover:to-yellow-600 transition-all duration-500">
+                                <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center rounded-2xl bg-gradient-to-br from-white to-amber-200   transition-all duration-500">
                                     {feature.icon}
                                 </div>
 

@@ -59,7 +59,7 @@ const Services = () => {
 
     return (
         <section className="relative py-20 overflow-hidden">
-            <div className="fixed inset-0 -z-10">
+            <div className="inset-0 -z-10 fixed">
                 <img
                     src="https://res.cloudinary.com/dd1wrgirm/image/upload/v1753167513/Urlaub_in_S%C3%BCdtirol__8_Highlights_Tipps_f%C3%BCr_einen_Urlaub_in_der_Region_rund_um_Meran_und_Vinschgau_in_S%C3%BCdtirol_-_OurTravelWanderlust_h00abd.jpg"
                     alt="Background"
