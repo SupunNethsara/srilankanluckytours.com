@@ -3,6 +3,7 @@ import About from "./About.tsx";
 import Features from "./Features.tsx";
 import TouchOfSriLanka from "./TouchOfSriLanka.tsx";
 import Services from "./Services.tsx";
+import TopDestinations from "./TopDestinations.tsx";
 
 function Home() {
   return (
@@ -12,6 +13,7 @@ function Home() {
       <Features/>
       <TouchOfSriLanka/>
       <Services/>
+        <TopDestinations/>
     </div>
   );
 }
