@@ -24,10 +24,11 @@ function Navbar() {
                     </div>
 
                     <div style={{ fontFamily: 'Lato, sans-serif' }} className="hidden md:flex items-center space-x-8">
+                        <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">Home</a>
+                        <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">About Us</a>
                         <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">Destinations</a>
-                        <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">Experiences</a>
                         <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">Packages</a>
-                        <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">About</a>
+                      <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">Gallery</a>
                         <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">Contact</a>
                     </div>
 
