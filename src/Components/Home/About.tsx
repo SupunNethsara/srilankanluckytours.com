@@ -117,7 +117,6 @@ function About() {
                     animate={controls}
                     variants={containerVariants}
                 >
-                    {/* Images Section */}
                     <motion.div
                         className="w-full lg:w-1/2 relative"
                         variants={containerVariants}
