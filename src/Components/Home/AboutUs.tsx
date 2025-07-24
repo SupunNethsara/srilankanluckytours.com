@@ -182,7 +182,6 @@ function AboutUs() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
                     >
-                        {/* Main Image */}
                         <motion.div
                             initial={{ opacity: 0, scale: 0.9 }}
                             whileInView={{ opacity: 1, scale: 1 }}
@@ -206,7 +205,6 @@ function AboutUs() {
                             </motion.div>
                         </motion.div>
 
-                        {/* Secondary Images */}
                         <motion.div
                             initial={{ opacity: 0, x: 40, y: -40 }}
                             whileInView={{ opacity: 1, x: 0, y: 0 }}
