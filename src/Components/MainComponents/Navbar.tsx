@@ -1,9 +1,19 @@
 import { useState, useEffect } from 'react';
 import { FiMenu, FiX, FiSearch, FiUser, FiHeart } from 'react-icons/fi';
 import { FiMap, FiCompass, FiBriefcase, FiInfo, FiMail, FiCalendar } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
+
 function Navbar() {
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const [scrolled, setScrolled] = useState<boolean>(false);
+
+  const handleScroll = (id :string) => {
+    const element = document.getElementById( id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
 
     useEffect(() => {
         const handleScroll = () => {
@@ -24,12 +34,14 @@ function Navbar() {
                     </div>
 
                     <div style={{ fontFamily: 'Lato, sans-serif' }} className="hidden md:flex items-center space-x-8">
-                        <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">Home</a>
-                        <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">About Us</a>
-                        <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">Destinations</a>
-                        <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">Packages</a>
-                      <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">Gallery</a>
-                        <a href="#" className="text-white hover:text-blue-300 transition-colors font-medium">Contact</a>
+                        <div style={{ fontFamily: 'Lato, sans-serif' }} className="hidden md:flex items-center space-x-8">
+                            <Link to="/" className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Home</Link>
+                            <a onClick={() => handleScroll("about")} className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">About Us</a>
+                          <a onClick={() => handleScroll("destinations")} className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Destinations</a>
+                          <Link to="/pakages" className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Packages</Link>
+                            <Link to="/gallery" className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Gallery</Link>
+                            <Link to="/contact" className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Contact</Link>
+                        </div>
                     </div>
 
                     <div className="hidden md:flex items-center space-x-6">
@@ -63,7 +75,7 @@ function Navbar() {
                         onClick={() => setIsOpen(false)}
                     />
 
-                    <div className={`absolute top-20 right-4 w-[calc(100%-2rem)] max-w-sm bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 ${isOpen ? 'translate-y-0' : '-translate-y-4'}`}>
+                    <div className={`z-50  absolute top-20 right-4 w-[calc(100%-2rem)] max-w-sm bg-black/80 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 ${isOpen ? 'translate-y-0' : '-translate-y-4'}`}>
 
                         <div className="p-4 space-y-1">
                             <a href="#" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
