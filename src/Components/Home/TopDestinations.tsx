@@ -119,7 +119,7 @@ const TopDestinations = () => {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-b from-blue-50 to-white" ref={ref}>
+    <section id='destinations' className="py-20 bg-gradient-to-b from-blue-50 to-white" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

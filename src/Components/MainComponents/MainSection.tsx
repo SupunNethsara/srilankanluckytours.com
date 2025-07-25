@@ -1,15 +1,15 @@
-
 import Navbar from "./Navbar.tsx";
-import Home from "../Home/Home.tsx";
-
+import { Outlet } from "react-router-dom";
 
 function MainSection() {
-    return (
-        <div>
-          <Navbar/>
-          <Home/>
-        </div>
-    );
+  return (
+    <div>
+      <Navbar />
+      <div className="w-full h-auto">
+        <Outlet/>
+      </div>
+    </div>
+  );
 }
 
 export default MainSection;
