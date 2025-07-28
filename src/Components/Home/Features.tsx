@@ -95,9 +95,9 @@ function Features() {
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_rgba(0,0,0,0.7)_70%)]"></div>
             </div>
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-                <div className="absolute top-1/4 left-1/4 w-32 h-32 rounded-full bg-blue-500/10 blur-3xl animate-float-slow"></div>
+                <div className="absolute top-1/4 left-1/4 w-32 h-32 rounded-full bg-[#e68217]/10 blur-3xl animate-float-slow"></div>
                 <div className="absolute top-1/3 right-1/4 w-40 h-40 rounded-full bg-amber-400/10 blur-3xl animate-float-medium"></div>
-                <div className="absolute bottom-1/4 right-1/3 w-28 h-28 rounded-full bg-emerald-400/10 blur-3xl animate-float-fast"></div>
+                <div className="absolute bottom-1/4 right-1/3 w-28 h-28 rounded-full bg-[#e68217]/10 blur-3xl animate-float-fast"></div>
             </div>
 
             <motion.div
@@ -110,20 +110,20 @@ function Features() {
                     className="lg:w-2/5 flex flex-col justify-center"
                     variants={fadeInUp}
                 >
-                    <div className="flex items-center text-lg font-medium text-yellow-400 mb-3">
-                        <span className="inline-block w-8 h-[2px] bg-yellow-400 mr-3"></span>
+                    <div className="flex items-center text-lg font-medium text-[#e68217] mb-3">
+                        <span className="inline-block w-8 h-[2px] bg-[#e68217] mr-3"></span>
                         Best Features
                     </div>
                     <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
-                        We Provide You <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-amber-200">Best Travel</span> Options
+                        We Provide You <span className="text-transparent bg-clip-text bg-gradient-to-r to-white from-[#e68217]">Best Travel</span> Options
                     </h2>
                     <p className="text-gray-300 text-lg md:text-xl mb-8 max-w-lg">
                         Discover the world with our seamless travel experiences designed for modern explorers.
                     </p>
 
                     <div className="hidden lg:block relative mt-8">
-                        <div className="absolute -left-10 -bottom-10 w-32 h-32 border-2 border-blue-400/30 rounded-full animate-pulse-slow"></div>
-                        <div className="absolute -left-14 -bottom-14 w-40 h-40 border-2 border-blue-400/20 rounded-full animate-pulse-medium"></div>
+                        <div className="absolute -left-10 -bottom-10 w-32 h-32 border-2 border-[#e68217]/30 rounded-full animate-pulse-slow"></div>
+                        <div className="absolute -left-14 -bottom-14 w-40 h-40 border-2 border-[#e68217]/20 rounded-full animate-pulse-medium"></div>
                     </div>
                 </motion.div>
                 <motion.div
@@ -146,10 +146,10 @@ function Features() {
                                 </span>
                             </span>
 
-                            <div className="relative h-full bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 transition-all duration-500  group-hover:shadow-xl group-hover:shadow-blue-500/10 overflow-hidden">
+                            <div className="relative h-full bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 transition-all duration-500  group-hover:shadow-xl group-hover:shadow-[#e68217]/10 overflow-hidden">
                                 <div className="md:absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(56,182,255,0.2)_0%,_transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-                                <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center rounded-2xl bg-gradient-to-br from-white to-amber-200   transition-all duration-500">
+                                <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#e68217] to-[white]   transition-all duration-500">
                                     {feature.icon}
                                 </div>
 
@@ -160,7 +160,7 @@ function Features() {
                                     {feature.description}
                                 </p>
 
-                                <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-blue-400/30 rounded-tr-2xl transition-all duration-500 group-hover:border-blue-400"></div>
+                                <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-[#e68217]/30 rounded-tr-2xl transition-all duration-500 group-hover:border-[#e68217]"></div>
                             </div>
                         </motion.div>
                     ))}

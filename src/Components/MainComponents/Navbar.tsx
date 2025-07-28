@@ -1,19 +1,20 @@
 import { useState, useEffect } from 'react';
 import { FiMenu, FiX, FiSearch, FiUser, FiHeart } from 'react-icons/fi';
 import { FiMap, FiCompass, FiBriefcase, FiInfo, FiMail, FiCalendar } from 'react-icons/fi';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from "react-router-dom";
 
 function Navbar() {
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const [scrolled, setScrolled] = useState<boolean>(false);
+    const location = useLocation();
+    const isGallery = location.pathname === '/gallery';
 
-  const handleScroll = (id :string) => {
-    const element = document.getElementById( id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
+    const handleScroll = (id: string) => {
+        const element = document.getElementById(id);
+        if (element) {
+            element.scrollIntoView({ behavior: "smooth" });
+        }
+    };
 
     useEffect(() => {
         const handleScroll = () => {
@@ -24,24 +25,27 @@ function Navbar() {
     }, []);
 
     return (
-        <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? 'bg-black/30 backdrop-blur-sm' : 'bg-transparent'}`}>
-            <div className="container mx-auto px-4 py-3">
+        <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled || isGallery ? 'bg-black/30 backdrop-blur-sm' : 'bg-transparent'}`}>
+            <div className="container mx-auto px-4 py-3 mt-3">
                 <div className="flex items-center justify-between">
-                    <div className="flex items-center">
+
+                    <div className="flex items-center ml-15">
                         <a href="#" className="text-2xl font-bold text-white">
-                            <span className="text-blue-400">Travel</span>Ease
+                            <img
+                                src="Logo.png"
+                                alt="Logo"
+                                className="w-25 h-10 rounded-full"
+                            />
                         </a>
                     </div>
 
-                    <div style={{ fontFamily: 'Lato, sans-serif' }} className="hidden md:flex items-center space-x-8">
-                        <div style={{ fontFamily: 'Lato, sans-serif' }} className="hidden md:flex items-center space-x-8">
-                            <Link to="/" className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Home</Link>
-                            <a onClick={() => handleScroll("about")} className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">About Us</a>
-                          <a onClick={() => handleScroll("destinations")} className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Destinations</a>
-                          <Link to="/pakages" className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Packages</Link>
-                            <Link to="/gallery" className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Gallery</Link>
-                            <Link to="/contact" className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Contact</Link>
-                        </div>
+                    <div className="hidden md:flex justify-center flex-grow space-x-8" style={{ fontFamily: 'Lato, sans-serif' }}>
+                        <Link to="/" className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Home</Link>
+                        <a onClick={() => handleScroll("about")} className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">About Us</a>
+                        <a onClick={() => handleScroll("destinations")} className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Destinations</a>
+                        <Link to="/pakages" className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Packages</Link>
+                        <Link to="/gallery" className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Gallery</Link>
+                        <Link to="/contact" className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Contact</Link>
                     </div>
 
                     <div className="hidden md:flex items-center space-x-6">
@@ -54,7 +58,7 @@ function Navbar() {
                         <button className="text-white hover:text-blue-300 transition-colors">
                             <FiUser className="w-5 h-5" />
                         </button>
-                        <button className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-full font-medium transition-colors">
+                        <button className="bg-[#e68217] hover:bg-orange-700 text-white px-4 py-2 rounded-full font-medium transition-colors">
                             Book Now
                         </button>
                     </div>
@@ -70,13 +74,8 @@ function Navbar() {
                 </div>
 
                 <div className={`md:hidden fixed inset-0 z-50 ${isOpen ? 'opacity-100 visible' : 'opacity-0 invisible'} transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]`}>
-                    <div
-                        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-                        onClick={() => setIsOpen(false)}
-                    />
-
-                    <div className={`z-50  absolute top-20 right-4 w-[calc(100%-2rem)] max-w-sm bg-black/80 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 ${isOpen ? 'translate-y-0' : '-translate-y-4'}`}>
-
+                    <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
+                    <div className={`z-50 absolute top-20 right-4 w-[calc(100%-2rem)] max-w-sm bg-black/80 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 ${isOpen ? 'translate-y-0' : '-translate-y-4'}`}>
                         <div className="p-4 space-y-1">
                             <a href="#" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
                                 <FiMap className="w-5 h-5 opacity-70" />

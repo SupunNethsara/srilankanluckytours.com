@@ -3,7 +3,7 @@ import { useInView } from 'react-intersection-observer';
 import { useState } from 'react';
 
 function TouchOfSriLanka() {
-  const [showAll, setShowAll] = useState(false);
+  const [showAll, setShowAll] = useState(true);
 
   const destinations = [
     {
@@ -96,7 +96,7 @@ function TouchOfSriLanka() {
           ref={ref}
         >
           <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3">
-            Discover the <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-400">Nature of Sri Lanka</span>
+            Discover the <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#e68217] to-orange-300">Nature of Sri Lanka</span>
           </h2>
           <p className="text-md text-gray-600 max-w-2xl mx-auto">
             From misty mountains to golden beaches, Sri Lanka offers unparalleled biodiversity.
@@ -154,7 +154,7 @@ function TouchOfSriLanka() {
           <div className="text-center mt-10">
             <motion.button
               onClick={() => setShowAll(!showAll)}
-              className="px-6 py-2.5 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-full text-sm font-medium hover:from-blue-700 hover:to-cyan-600 transition-all duration-300 shadow-lg hover:shadow-xl"
+              className="px-6 py-2.5 bg-gradient-to-r bg-[#e68217] text-white rounded-full text-sm font-medium hover:bg-orange-800 transition-all duration-300 shadow-lg hover:shadow-xl"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >

@@ -112,7 +112,7 @@ function Packages() {
                 />
             </div>
 
-            <div className="container max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="container mt-4 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <motion.div
                     variants={containerVariants}
                     className="text-center mb-12"
