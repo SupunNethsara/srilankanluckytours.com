@@ -40,12 +40,12 @@ function Navbar() {
                     </div>
 
                     <div className="hidden md:flex justify-center flex-grow space-x-8" style={{ fontFamily: 'Lato, sans-serif' }}>
-                        <Link to="/" className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Home</Link>
-                        <a onClick={() => handleScroll("about")} className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">About Us</a>
-                        <a onClick={() => handleScroll("destinations")} className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Destinations</a>
-                        <Link to="/pakages" className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Packages</Link>
-                        <Link to="/gallery" className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Gallery</Link>
-                        <Link to="/contact" className="text-white hover:text-blue-300 transition-colors font-medium cursor-pointer">Contact</Link>
+                        <Link to="/" className="text-white hover:text-[#e68217] transition-colors font-medium cursor-pointer">Home</Link>
+                        <a onClick={() => handleScroll("about")} className="text-white hover:text-[#e68217] transition-colors font-medium cursor-pointer">About Us</a>
+                        <a onClick={() => handleScroll("destinations")} className="text-white hover:text-[#e68217] transition-colors font-medium cursor-pointer">Destinations</a>
+                        <Link to="/pakages" className="text-white hover:text-[#e68217] transition-colors font-medium cursor-pointer">Packages</Link>
+                        <Link to="/gallery" className="text-white hover:text-[#e68217] transition-colors font-medium cursor-pointer">Gallery</Link>
+                        <Link to="/contact" className="text-white hover:text-[#e68217] transition-colors font-medium cursor-pointer">Contact</Link>
                     </div>
 
                     <div className="hidden md:flex items-center space-x-6">

@@ -18,7 +18,7 @@ function AboutUs() {
     },
   };
 
-  const item: any = {
+  const item= {
     hidden: { y: 40, opacity: 0 },
     visible: {
       y: 0,
@@ -30,7 +30,7 @@ function AboutUs() {
     },
   };
 
-  const fadeInUp: any = {
+  const fadeInUp = {
     hidden: { y: 40, opacity: 0 },
     visible: {
       y: 0,
@@ -73,25 +73,12 @@ function AboutUs() {
           variants={container}
         >
           <motion.div variants={container} className="space-y-8 px-6">
-            <motion.div className="text-left" variants={fadeInUp}>
-              <h2 className="text-4xl font-bold text-white sm:text-5xl mb-4">
-                Our Story
-              </h2>
-              <motion.div
-                className="w-24 h-1.5 bg-amber-500 rounded-full mb-8"
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-              />
-            </motion.div>
-
             <motion.h3
               className="text-3xl font-semibold text-white leading-tight"
               variants={fadeInUp}
             >
               Welcome to{" "}
-              <span className="text-amber-400">Safe Lanka Tours</span>
+              <span className="text-[#e68217]">Safe Lanka Tours</span>
             </motion.h3>
 
             <motion.div className="space-y-6" variants={container}>
@@ -115,7 +102,7 @@ function AboutUs() {
             </motion.div>
 
             <motion.div className="pt-4" variants={fadeInUp}>
-              <p className="text-amber-400 font-medium text-xl italic">
+              <p className="text-[#e68217] font-medium text-xl italic">
                 Your adventure starts here!
               </p>
             </motion.div>
@@ -130,7 +117,7 @@ function AboutUs() {
                 className="bg-white/10 backdrop-blur-sm p-5 rounded-xl shadow-lg border border-white/20 transition-all duration-300"
               >
                 <div className="flex items-center mb-3">
-                  <ShieldCheckIcon className="h-6 w-6 text-amber-400 mr-3" />
+                  <ShieldCheckIcon className="h-6 w-6 text-[#e68217] mr-3" />
                   <h4 className="font-semibold text-white text-base">
                     Safe Travel
                   </h4>
@@ -146,7 +133,7 @@ function AboutUs() {
                 className="bg-white/10 backdrop-blur-sm p-5 rounded-xl shadow-lg border border-white/20 transition-all duration-300"
               >
                 <div className="flex items-center mb-3">
-                  <MapIcon className="h-6 w-6 text-amber-400 mr-3" />
+                  <MapIcon className="h-6 w-6 text-[#e68217] mr-3" />
                   <h4 className="font-semibold text-white text-base">
                     Local Experts
                   </h4>
@@ -162,7 +149,7 @@ function AboutUs() {
                 className="bg-white/10 backdrop-blur-sm p-5 rounded-xl shadow-lg border border-white/20 transition-all duration-300"
               >
                 <div className="flex items-center mb-3">
-                  <HeartIcon className="h-6 w-6 text-amber-400 mr-3" />
+                  <HeartIcon className="h-6 w-6 text-[#e68217] mr-3" />
                   <h4 className="font-semibold text-white text-base">
                     Personalized
                   </h4>
@@ -176,7 +163,7 @@ function AboutUs() {
                 className="bg-white/10 backdrop-blur-sm p-5 rounded-xl shadow-lg border border-white/20 transition-all duration-300"
               >
                 <div className="flex items-center mb-3">
-                  <GlobeAltIcon className="h-6 w-6 text-amber-400 mr-3" />
+                  <GlobeAltIcon className="h-6 w-6 text-[#e68217] mr-3" />
                   <h4 className="font-semibold text-white text-base">
                     24/7 Support
                   </h4>
@@ -198,7 +185,7 @@ function AboutUs() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="absolute w-[400px] h-[400px] rounded-2xl overflow-hidden border-4 border-amber-400/80 top-1/2 left-1/2 transform -translate-y-1/2 -translate-x-1/2 z-10 shadow-2xl"
+              className="absolute w-[400px] h-[400px] rounded-2xl overflow-hidden border-4 border-[#e68217]/80 top-1/2 left-1/2 transform -translate-y-1/2 -translate-x-1/2 z-10 shadow-2xl"
             >
               <img
                 src="/IMG_1184.png"
@@ -206,7 +193,7 @@ function AboutUs() {
                 className="w-full h-full object-cover"
               />
               <motion.div
-                className="absolute bottom-6 left-1/2 transform -translate-x-1/2 bg-amber-500/90 text-white px-6 py-2 rounded-md shadow-lg"
+                className="absolute bottom-6 left-1/2 transform -translate-x-1/2 bg-amber-[#e68217] text-white px-6 py-2 rounded-md shadow-lg"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
