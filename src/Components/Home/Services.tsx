@@ -58,23 +58,29 @@ const Services = () => {
     };
 
     return (
-        <section className="relative py-20 overflow-hidden">
-            <div className="inset-0 -z-10 fixed">
-                <img
-                    src="https://res.cloudinary.com/dd1wrgirm/image/upload/v1753167513/Urlaub_in_S%C3%BCdtirol__8_Highlights_Tipps_f%C3%BCr_einen_Urlaub_in_der_Region_rund_um_Meran_und_Vinschgau_in_S%C3%BCdtirol_-_OurTravelWanderlust_h00abd.jpg"
-                    alt="Background"
-                    className="w-full h-full object-cover"
-                    style={{
-                        transform: 'translateZ(0)',
-                        willChange: 'transform'
-                    }}
-                />
-                <div className="absolute inset-0 bg-black/70"></div>
+        <section
+            className="relative py-20 px-4 sm:px-6 lg:px-8 min-h-[600px] overflow-hidden"
+            id="services"
+            ref={ref}
+        >
+            <div
+                className="absolute inset-0 bg-cover bg-center z-0 bg-fixed"
+                style={{
+                    backgroundImage: "url(https://res.cloudinary.com/dd1wrgirm/image/upload/v1753167513/Urlaub_in_S%C3%BCdtirol__8_Highlights_Tipps_f%C3%BCr_einen_Urlaub_in_der_Region_rund_um_Meran_und_Vinschgau_in_S%C3%BCdtirol_-_OurTravelWanderlust_h00abd.jpg)"
+                }}
+            >
+                <div className="absolute inset-0 bg-gradient-to-b from-black/80 to-black/60"></div>
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_rgba(0,0,0,0.7)_70%)]"></div>
             </div>
 
-            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+                <div className="absolute top-1/4 left-1/4 w-32 h-32 rounded-full bg-[#e68217]/10 blur-3xl animate-float-slow"></div>
+                <div className="absolute top-1/3 right-1/4 w-40 h-40 rounded-full bg-amber-400/10 blur-3xl animate-float-medium"></div>
+                <div className="absolute bottom-1/4 right-1/3 w-28 h-28 rounded-full bg-[#e68217]/10 blur-3xl animate-float-fast"></div>
+            </div>
+
+            <div className="relative z-10 max-w-7xl mx-auto">
                 <motion.div
-                    ref={ref}
                     initial="hidden"
                     animate={inView ? "visible" : "hidden"}
                     variants={containerVariants}
@@ -90,7 +96,7 @@ const Services = () => {
                         variants={itemVariants}
                         className="text-4xl font-bold text-white sm:text-5xl"
                     >
-                        Our Premium Services
+                        Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Premium Services</span>
                     </motion.h2>
                     <motion.div
                         variants={fadeInVariants}
@@ -101,6 +107,7 @@ const Services = () => {
                         <div className="inline-block w-1 h-1 bg-amber-300 rounded-full ml-1" />
                     </motion.div>
                 </motion.div>
+
                 <motion.div
                     initial="hidden"
                     animate={inView ? "visible" : "hidden"}
@@ -154,6 +161,7 @@ const Services = () => {
                         </motion.div>
                     ))}
                 </motion.div>
+
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -175,6 +183,24 @@ const Services = () => {
                     </motion.button>
                 </motion.div>
             </div>
+
+            <style>{`
+                @keyframes float-slow {
+                    0%, 100% { transform: translateY(0) translateX(0); }
+                    50% { transform: translateY(-20px) translateX(10px); }
+                }
+                @keyframes float-medium {
+                    0%, 100% { transform: translateY(0) translateX(0); }
+                    50% { transform: translateY(-15px) translateX(-15px); }
+                }
+                @keyframes float-fast {
+                    0%, 100% { transform: translateY(0) translateX(0); }
+                    50% { transform: translateY(-10px) translateX(5px); }
+                }
+                .animate-float-slow { animation: float-slow 8s ease-in-out infinite; }
+                .animate-float-medium { animation: float-medium 6s ease-in-out infinite; }
+                .animate-float-fast { animation: float-fast 4s ease-in-out infinite; }
+            `}</style>
         </section>
     );
 };

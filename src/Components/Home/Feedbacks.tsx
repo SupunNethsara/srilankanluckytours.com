@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useAnimation, useInView, AnimatePresence } from 'framer-motion';
+import { FaQuoteLeft, FaStar } from "react-icons/fa";
 
 function Feedbacks() {
     const [activeFeedback, setActiveFeedback] = useState(0);
@@ -14,6 +15,8 @@ function Feedbacks() {
             role: "Wildlife Enthusiast",
             rating: 5,
             comment: "I had an incredible experience with Sri Lankan Lucky Tours! Lucky is an exceptional guide—friendly, knowledgeable, and made our safari unforgettable.",
+            avatar: "EF",
+            color: "bg-amber-500"
         },
         {
             id: 2,
@@ -21,6 +24,8 @@ function Feedbacks() {
             role: "Cultural Enthusiast",
             rating: 5,
             comment: "Love to Lucky! Great guy and very dedicated tour guide. He really made our cultural tour through Kandy an unforgettable experience.",
+            avatar: "CvL",
+            color: "bg-amber-500"
         },
         {
             id: 3,
@@ -28,6 +33,8 @@ function Feedbacks() {
             role: "Marine Biologist",
             rating: 4,
             comment: "The best guide we could have wished for! Very kind and helpful. The whale watching tour was spectacular and well-organized.",
+            avatar: "S",
+            color: "bg-amber-500"
         },
         {
             id: 4,
@@ -35,6 +42,8 @@ function Feedbacks() {
             role: "Adventure Seeker",
             rating: 5,
             comment: "Best tour guide ever! We requested a short tour as we had limited time. Saw all the highlights and got lots of info. Perfect 👌🏻",
+            avatar: "DK",
+            color: "bg-amber-500"
         },
         {
             id: 5,
@@ -42,6 +51,8 @@ function Feedbacks() {
             role: "Cultural Traveler",
             rating: 5,
             comment: "We had a great time with Lucky. He is a very warm hearted caring person who will attend to all your needs. Excellent tour of the UNESCO site.",
+            avatar: "AD",
+            color: "bg-amber-500"
         }
     ];
 
@@ -79,111 +90,135 @@ function Feedbacks() {
                     transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
                 }
             }}
-            className="w-full py-16 md:py-20 bg-gradient-to-br from-blue-50 to-amber-50 relative overflow-hidden"
+            className="w-full py-20 md:py-28 bg-gradient-to-br from-gray-50 to-gray-100 relative overflow-hidden"
         >
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <div className="absolute -left-20 -top-20 w-64 h-64 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
-                <div className="absolute -right-20 -bottom-20 w-64 h-64  rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+                <div className="absolute -left-20 -top-20 w-64 h-64 bg-[#e68217]/10 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-float-slow"></div>
+                <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-[#e68217]/10 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-float-medium"></div>
+                <div className="absolute top-1/2 left-1/4 w-40 h-40 bg-blue-500/10 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-float-fast"></div>
             </div>
 
-            <div className="container mx-auto max-w-6xl px-4 sm:px-6 relative z-10">
+            <div className="container mx-auto max-w-7xl px-4 sm:px-6 relative z-10">
                 <motion.div
                     variants={{
-                        hidden: { opacity: 0 },
+                        hidden: { opacity: 0, y: -20 },
                         visible: {
                             opacity: 1,
-                            transition: { delay: 0.2 }
+                            y: 0,
+                            transition: { delay: 0.2, duration: 0.6 }
                         }
                     }}
-                    className="text-center mb-12"
+                    className="text-center mb-16"
                 >
-                    <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-                        Traveler Experiences
+                    <span className="inline-block text-sm font-medium text-amber-600 bg-amber-100 px-3 py-1 rounded-full mb-4">
+                        TESTIMONIALS
+                    </span>
+                    <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                        Travelers <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-600">Love Us</span>
                     </h2>
-                    <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
+                    <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                         Don't just take our word—see what explorers say about their journeys
                     </p>
                 </motion.div>
 
-                <div className="relative max-w-4xl mx-auto">
-                    <div className="relative bg-white rounded-2xl shadow-lg overflow-hidden">
-                        <div className="p-8 md:p-10">
-                            <AnimatePresence mode="wait">
-                                <motion.div
-                                    key={activeFeedback}
-                                    initial={{ opacity: 0, x: 30 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    exit={{ opacity: 0, x: -30 }}
-                                    transition={{ duration: 0.4, ease: "easeInOut" }}
-                                    className="flex flex-col items-center text-center"
-                                >
-                                    <div className="flex items-center gap-1 mb-4">
-                                        {[...Array(5)].map((_, i) => (
-                                            <svg
-                                                key={i}
-                                                className={`w-5 h-5 ${i < testimonials[activeFeedback].rating ? 'text-amber-400' : 'text-gray-200'}`}
-                                                fill="currentColor"
-                                                viewBox="0 0 20 20"
-                                            >
-                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                                            </svg>
-                                        ))}
-                                    </div>
-
-                                    <blockquote className="text-lg md:text-xl font-medium text-gray-800 mb-6 leading-relaxed max-w-2xl">
-                                        "{testimonials[activeFeedback].comment}"
-                                    </blockquote>
-
-                                    <div className="flex flex-col items-center">
-                                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-800 flex items-center justify-center text-white font-bold text-lg mb-2">
-                                            {testimonials[activeFeedback].name.charAt(0)}
-                                        </div>
-                                        <div>
-                                            <p className="font-semibold text-gray-900">
-                                                {testimonials[activeFeedback].name}
-                                            </p>
-                                            <p className="text-sm text-gray-500">
-                                                {testimonials[activeFeedback].role}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </motion.div>
-                            </AnimatePresence>
-                        </div>
-
-                        <div className="absolute bottom-4 right-4 flex gap-2">
-                            <button
-                                onClick={handlePrev}
-                                className="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center hover:bg-gray-50 transition-colors"
-                                aria-label="Previous testimonial"
+                <div className="relative max-w-6xl mx-auto">
+                    <div className="relative">
+                        <AnimatePresence mode="wait">
+                            <motion.div
+                                key={activeFeedback}
+                                initial={{ opacity: 0, x: 50 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: -50 }}
+                                transition={{ duration: 0.6, ease: "easeInOut" }}
+                                className="relative"
                             >
-                                <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                                </svg>
-                            </button>
-                            <button
-                                onClick={handleNext}
-                                className="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center hover:bg-gray-50 transition-colors"
-                                aria-label="Next testimonial"
-                            >
-                                <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                                </svg>
-                            </button>
-                        </div>
-                        <div className="flex justify-center pb-6 pt-2 gap-2">
+                                <div className={`absolute -inset-1 rounded-3xl bg-gradient-to-r ${testimonials[activeFeedback].color}/20 to-transparent blur opacity-75`}></div>
+                                <div className="relative bg-white rounded-3xl shadow-xl overflow-hidden">
+                                    <div className="p-10 md:p-10">
+                                        <div className="flex flex-col md:flex-row gap-10">
+                                            <div className="md:w-1/3 flex flex-col items-center">
+                                                <div className={`w-20 h-20 rounded-full ${testimonials[activeFeedback].color} flex items-center justify-center text-white text-4xl font-bold mb-6 shadow-lg`}>
+                                                    {testimonials[activeFeedback].avatar}
+                                                </div>
+                                                <div className="text-center">
+                                                    <h3 className="text-2xl font-bold text-gray-900 mb-1">
+                                                        {testimonials[activeFeedback].name}
+                                                    </h3>
+                                                    <p className="text-gray-500 mb-4">
+                                                        {testimonials[activeFeedback].role}
+                                                    </p>
+                                                    <div className="flex justify-center gap-1">
+                                                        {[...Array(5)].map((_, i) => (
+                                                            <FaStar
+                                                                key={i}
+                                                                className={`text-lg ${i < testimonials[activeFeedback].rating ? 'text-amber-400' : 'text-gray-300'}`}
+                                                            />
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div className="md:w-2/3 flex flex-col justify-center">
+                                                <FaQuoteLeft className="text-3xl text-amber-400 mb-6 opacity-30" />
+                                                <blockquote className="text-xl md:text-xl font-medium text-gray-800 mb-8 leading-relaxed">
+                                                    "{testimonials[activeFeedback].comment}"
+                                                </blockquote>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </motion.div>
+                        </AnimatePresence>
+
+                        <div className="absolute -bottom-15 left-1/2 transform -translate-x-1/2 flex gap-2">
                             {testimonials.map((_, idx) => (
                                 <button
                                     key={idx}
                                     onClick={() => setActiveFeedback(idx)}
-                                    className={`w-2 h-2 rounded-full transition-all ${idx === activeFeedback ? 'bg-blue-600 scale-125' : 'bg-gray-300'}`}
+                                    className={`w-4 h-4 rounded-full transition-all duration-300 ${idx === activeFeedback ? 'bg-amber-500 scale-125' : 'bg-gray-300 hover:bg-amber-300'}`}
                                     aria-label={`View testimonial ${idx + 1}`}
                                 />
                             ))}
                         </div>
+
+                        <button
+                            onClick={handlePrev}
+                            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-20 w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-amber-50 hover:scale-110 transition-all group"
+                            aria-label="Previous testimonial"
+                        >
+                            <svg className="w-6 h-6 text-gray-500 group-hover:text-amber-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+                        <button
+                            onClick={handleNext}
+                            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-20 w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-amber-50 hover:scale-110 transition-all group"
+                            aria-label="Next testimonial"
+                        >
+                            <svg className="w-6 h-6 text-gray-500 group-hover:text-amber-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
                     </div>
                 </div>
             </div>
+
+            <style>{`
+                @keyframes float-slow {
+                    0%, 100% { transform: translateY(0) translateX(0); }
+                    50% { transform: translateY(-20px) translateX(10px); }
+                }
+                @keyframes float-medium {
+                    0%, 100% { transform: translateY(0) translateX(0); }
+                    50% { transform: translateY(-15px) translateX(-15px); }
+                }
+                @keyframes float-fast {
+                    0%, 100% { transform: translateY(0) translateX(0); }
+                    50% { transform: translateY(-10px) translateX(5px); }
+                }
+                .animate-float-slow { animation: float-slow 8s ease-in-out infinite; }
+                .animate-float-medium { animation: float-medium 6s ease-in-out infinite; }
+                .animate-float-fast { animation: float-fast 4s ease-in-out infinite; }
+            `}</style>
         </motion.section>
     );
 }

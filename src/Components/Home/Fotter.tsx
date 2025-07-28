@@ -62,7 +62,11 @@ function Footer() {
                 <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
 
                     <motion.div variants={itemVariants}>
-                        <h3 className="text-2xl font-bold mb-6">Sri Lankan Lucky Tours</h3>
+                        <img
+                            src="Logo.png"
+                            alt="Sri Lankan Lucky Tours Logo"
+                            className="w-40 h-16 mb-4 rounded-full shadow-lg"
+                        />
                         <p className="text-gray-300 mb-4">
                             Creating unforgettable journeys through the heart of Sri Lanka since 2010.
                         </p>
