@@ -24,33 +24,34 @@ function HomeHero() {
 
   const slides = [
     {
+      title: "Cultural Heritage",
+      description: "Sri Lanka's 2,500-year history includes ancient cities, rock fortresses, and sacred temples. Explore the UNESCO World Heritage sites like Sigiriya Rock Fortress, the Temple of the Tooth in Kandy, and the cave temples of Dambulla.",
+      cardImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753688989/Lonely_Planet_on_Instagram__The_morning_sun_vhgps0.jpg')]",
+      bgImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156174/sigiriya_a2uwi8.jpg')]",
+      buttonText: "Explore Heritage",
+
+    } ,
+    {
       title: "Wild Life of Sri Lanka",
       description: "Sri Lanka is a biodiversity hotspot with 26 national parks. Spot leopards in Yala, elephants in Minneriya, and blue whales off Mirissa. Don't miss the UNESCO-listed Sinharaja Rainforest, home to 95% of the country's endemic birds.",
-      cardImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156134/elephant_fvfzqn.jpg')]",
-      bgImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156350/ElephantBack_lje5gc.jpg')]",
+      cardImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753689110/ecb7064b-a870-4b8e-b3e6-a0e6d7dceeb7_enrqpd.jpg')]",
+      bgImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753689614/Sri_lankan_elephant_nj8wm9.jpg')]",
       buttonText: "Explore Wildlife",
 
     },
     {
       title: "Sri Lankan Beaches",
       description: "With 1,600 km of coastline, Sri Lanka offers pristine beaches for every taste. Surf in Arugam Bay, relax in Unawatuna, or explore the coral reefs in Hikkaduwa. The west coast has calm waters from November to April, while the east coast shines May to September.",
-      cardImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156164/Island_m9i1mp.jpg')]",
-      bgImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753158056/9635317_klnpge.jpg')]",
+      cardImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753688988/4c6f73ed-1ff8-46a0-b8ce-b2e902307d29_swnhsj.jpg')]",
+      bgImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753689336/Beautiful_evening_in_Polhena_Beach_sri_lanka__nup3wg.jpg')]",
       buttonText: "Discover Beaches",
 
     },
-    {
-      title: "Cultural Heritage",
-      description: "Sri Lanka's 2,500-year history includes ancient cities, rock fortresses, and sacred temples. Explore the UNESCO World Heritage sites like Sigiriya Rock Fortress, the Temple of the Tooth in Kandy, and the cave temples of Dambulla.",
-      cardImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156132/sigiriyacard_wx82qx.jpg')]",
-      bgImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156174/sigiriya_a2uwi8.jpg')]",
-      buttonText: "Explore Heritage",
 
-    },
     {
       title: "Sacred Sri Lanka",
       description: "Discover the spiritual heart of Sri Lanka through its ancient temples, vibrant festivals, and rich cultural traditions. From the sacred Temple of the Tooth in Kandy to the awe-inspiring Dambulla Cave Temple, experience the island's deep Buddhist heritage and colorful religious ceremonies.",
-      cardImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156130/buddha_fzp7ev.jpg')]",
+      cardImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753688988/344daedd-00c8-464d-ba95-05a6568c42f1_gd5dc2.jpg')]",
       bgImage: "bg-[url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156272/Worship_rmqq13.jpg')]",
       buttonText: "Explore Spirituality",
 
@@ -63,10 +64,8 @@ function HomeHero() {
       autoPlayRef.current = setInterval(() => {
         setActiveSlide(prev => (prev + 1) % slides.length);
       }, 7000);
-    } else {
-      if (autoPlayRef.current) {
-        clearInterval(autoPlayRef.current);
-      }
+    } else if (autoPlayRef.current) {
+      clearInterval(autoPlayRef.current);
     }
     return () => {
       if (autoPlayRef.current) {
@@ -171,7 +170,7 @@ function HomeHero() {
               </motion.h2>
               <motion.h1
                 variants={textVariants}
-                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-amber-200"
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight bg-clip-text text-transparent bg-gradient-to-r to-white from-[#ff8400]"
               >
                 {slides[activeSlide].title}
               </motion.h1>
@@ -193,30 +192,39 @@ function HomeHero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.8 }}
-              className="text-lg sm:text-lg md:text-xl opacity-90 max-w-lg leading-relaxed"
+              className="text-lg sm:text-lg md:text-xl font-light opacity-90 max-w-lg leading-relaxed"
             >
               {slides[activeSlide].description}
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.8 }}
-              className="flex flex-col sm:flex-row mt-8 gap-3 sm:space-x-4"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4, duration: 0.8 }}
+                className="flex flex-col sm:flex-row mt-8 gap-3 sm:gap-4"
             >
-              <button className={`px-5 sm:px-6 md:px-8 py-3 md:py-4 bg-white hover:bg-opacity-90 text-gray-900 text-sm sm:text-base font-semibold rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center justify-center space-x-2`}>
+              <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className={`px-6 sm:px-7 md:px-8 py-3 md:py-4 bg-[#e68217] hover:bg-[#d9730d] text-white text-sm sm:text-base font-semibold rounded-full transition-all duration-300 shadow-lg flex items-center justify-center gap-2`}
+              >
                 <span>{slides[activeSlide].buttonText}</span>
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 md:h-5 md:w-5" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
                 </svg>
-              </button>
-              <button className="px-5 sm:px-6 md:px-6 py-3 md:py-4 border border-white/50 hover:border-white text-white text-sm sm:text-base font-medium rounded-full transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2">
+              </motion.button>
+
+              <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-6 sm:px-7 md:px-8 py-3 md:py-4 border border-[#e68217] hover:border-[#d9730d] text-[#e68217] hover:text-[#d9730d] text-sm sm:text-base font-medium rounded-full transition-all duration-300 flex items-center justify-center gap-2"
+              >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 md:h-5 md:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span>Watch Video</span>
-              </button>
+              </motion.button>
             </motion.div>
 
             <motion.div

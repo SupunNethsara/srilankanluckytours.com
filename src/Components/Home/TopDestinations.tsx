@@ -142,8 +142,8 @@ const TopDestinations = () => {
                     onClick={() => setActiveFilter(filter)}
                     className={`px-5 py-2 text-sm font-medium rounded-full transition-all duration-300 ${
                         activeFilter === filter
-                            ? 'bg-blue-600 text-white shadow-lg'
-                            : 'text-gray-700 bg-white/70 backdrop-blur-md border border-white/30 shadow-sm hover:bg-white/90 hover:shadow-md hover:text-blue-600'
+                            ? 'bg-[#e68217] text-white shadow-lg'
+                            : 'text-gray-700 bg-white/70 backdrop-blur-md border border-white/30 shadow-sm hover:bg-white/90 hover:shadow-md hover:text-[#e68217]'
                     }`}
                 >
                   {filter}
@@ -166,7 +166,7 @@ const TopDestinations = () => {
                 whileHover={{ y: -5 }}
                 className="group relative"
               >
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-400 to-blue-600 rounded-xl blur opacity-0 group-hover:opacity-50 transition duration-300"></div>
+                <div className="absolute -inset-0.5 bg-gradient-to-r bg-[#e68217] rounded-xl blur opacity-0 group-hover:opacity-50 transition duration-300"></div>
                 <div className="relative h-full bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 group-hover:shadow-xl transition-all duration-300">
                   <div className="relative h-56 overflow-hidden">
                     <img
@@ -192,7 +192,7 @@ const TopDestinations = () => {
                       <h3 className="text-xl font-bold text-white">{destination.name}</h3>
                     </div>
                     <button className="absolute top-12 right-4 p-2 bg-white/90 rounded-full hover:bg-white transition-colors">
-                      <MapPinIcon className="h-5 w-5 text-blue-600" />
+                      <MapPinIcon className="h-5 w-5 text-[#e68217]" />
                     </button>
                   </div>
                   <div className="p-6">
@@ -211,7 +211,7 @@ const TopDestinations = () => {
                     </div>
                     <div className="flex justify-between items-center">
                       <div className="text-right">
-                        <button className="mt-1 text-blue-600 hover:text-blue-800 text-sm font-medium flex items-center">
+                        <button className="mt-1 text-[#e68217] hover:text-orange-700 text-sm font-medium flex items-center">
                           Explore <ArrowRightIcon className="h-4 w-4 ml-1" />
                         </button>
                       </div>
@@ -233,7 +233,7 @@ const TopDestinations = () => {
           transition={{ delay: 0.4 }}
           className="text-center mt-16"
         >
-          <button className="inline-flex items-center px-8 py-4 border border-transparent text-sm font-semibold rounded-full shadow-lg text-white bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+          <button className="inline-flex items-center px-8 py-4 border border-transparent text-sm font-semibold rounded-full shadow-lg text-white bg-[#e68217] transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
             View All Travel Packages
             <svg className="ml-3 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
               <path fillRule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />

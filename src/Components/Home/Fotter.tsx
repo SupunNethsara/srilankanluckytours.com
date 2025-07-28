@@ -145,7 +145,7 @@ function Footer() {
                             />
                             <button
                                 type="submit"
-                                className="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-r transition-colors"
+                                className="bg-amber-600 hover:bg-amber-600 text-white px-4 py-2 rounded-r transition-colors"
                             >
                                 Subscribe
                             </button>

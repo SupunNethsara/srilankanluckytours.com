@@ -12,74 +12,45 @@ function About() {
     const [counters, setCounters] = useState({
         travelers: 0,
         destinations: 0,
+        tours: 0,
+        countries: 0,
     });
 
     const containerVariants: Variants = {
-        hidden: { opacity: 0, y: 50 },
+        hidden: { opacity: 0 },
         visible: {
             opacity: 1,
-            y: 0,
             transition: {
                 when: "beforeChildren",
-                staggerChildren: 0.2,
-                duration: 0.8,
-                ease: [0.16, 0.77, 0.47, 0.97],
+                staggerChildren: 0.15,
+                duration: 0.6,
             },
         },
     };
 
-    const itemVariants: Variants = {
+    const statItemVariants: Variants = {
         hidden: { opacity: 0, y: 30 },
         visible: {
             opacity: 1,
             y: 0,
             transition: {
-                duration: 0.6,
-                ease: [0.16, 0.77, 0.47, 0.97],
-            },
-        },
-    };
-
-    const cardVariants: Variants = {
-        hidden: { opacity: 0, scale: 0.9 },
-        visible: {
-            opacity: 1,
-            scale: 1,
-            transition: {
-                duration: 0.5,
-                ease: "easeOut",
-            },
-        },
-        hover: {
-            scale: 1.03,
-            y: -5,
-            boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
-            transition: {
-                duration: 0.3,
-            },
-        },
-    };
-
-    const imageVariants: Variants = {
-        hidden: { opacity: 0, x: -20 },
-        visible: {
-            opacity: 1,
-            x: 0,
-            transition: {
                 duration: 0.8,
                 ease: [0.16, 0.77, 0.47, 0.97],
             },
         },
+        hover: {
+            y: -5,
+            transition: { duration: 0.3 },
+        },
     };
 
-    const floatingImageVariants: Variants = {
-        hidden: { opacity: 0, y: 20 },
+    const progressBarVariants = {
+        hidden: { width: 0 },
         visible: {
-            opacity: 1,
-            y: 0,
+            width: "100%",
             transition: {
-                duration: 0.6,
-                ease: "easeOut",
+                duration: 1.5,
+                ease: "easeOut" as const,
             },
         },
     };
@@ -88,180 +59,156 @@ function About() {
         if (inView) {
             controls.start("visible");
 
-            const travelersInterval = setInterval(() => {
+            const interval = setInterval(() => {
                 setCounters((prev) => {
-                    const newTravelers = Math.min(prev.travelers + 50, 2000);
-                    const newDestinations = Math.min(prev.destinations + 3, 100);
+                    const newTravelers = Math.min(prev.travelers + 50, 10000);
+                    const newDestinations = Math.min(prev.destinations + 2, 150);
+                    const newTours = Math.min(prev.tours + 1, 50);
+                    const newCountries = Math.min(prev.countries + 1, 30);
 
-                    if (newTravelers === 2000 && newDestinations === 100) {
-                        clearInterval(travelersInterval);
+                    if (
+                        newTravelers === 10000 &&
+                        newDestinations === 150 &&
+                        newTours === 50 &&
+                        newCountries === 30
+                    ) {
+                        clearInterval(interval);
                     }
 
                     return {
                         travelers: newTravelers,
                         destinations: newDestinations,
+                        tours: newTours,
+                        countries: newCountries,
                     };
                 });
             }, 30);
 
-            return () => clearInterval(travelersInterval);
+            return () => clearInterval(interval);
         }
     }, [controls, inView]);
 
     return (
-        <div ref={ref} className="w-full h-auto py-7 px-4 sm:px-6 lg:px-8 bg-gradient-to-b bg-white">
+        <div ref={ref} className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white">
             <div className="max-w-7xl mx-auto">
                 <motion.div
-                    className="flex flex-col lg:flex-row gap-12"
+                    initial="hidden"
+                    animate={controls}
+                    variants={containerVariants}
+                    className="relative rounded-2xl p-8 sm:p-12 mb-16 overflow-hidden"
+                >
+                    <div
+                        className="absolute inset-0 bg-cover bg-center z-0"
+                        style={{
+                            backgroundImage: "url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753255658/Kandy_Sri_Lanka_ksv41t.jpg')"
+                        }}
+                    />
+                    <div className="absolute inset-0 bg-black/40 z-5"></div>
+
+                    <div className="relative z-10 text-center">
+                        <motion.h2
+                            variants={statItemVariants}
+                            className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4"
+                        >
+                            <span className="text-white">Our Global Reach</span>
+                        </motion.h2>
+                        <motion.p
+                            variants={statItemVariants}
+                            className="text-lg text-gray-200 max-w-2xl mx-auto"
+                        >
+                            Quantifying the exceptional experiences we've delivered to travelers worldwide
+                        </motion.p>
+                    </div>
+                </motion.div>
+
+                <motion.div
+                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
                     initial="hidden"
                     animate={controls}
                     variants={containerVariants}
                 >
-                    <motion.div
-                        className="w-full lg:w-1/2 relative"
-                        variants={containerVariants}
-                    >
+                    {[
+                        {
+                            value: counters.travelers,
+                            suffix: "+",
+                            label: "Happy Travelers",
+                            icon: (
+                                <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
+                                </svg>
+                            ),
+                            color: "bg-[#e68217]",
+                        },
+                        {
+                            value: counters.destinations,
+                            suffix: "+",
+                            label: "Unique Destinations",
+                            icon: (
+                                <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path
+                                        fillRule="evenodd"
+                                        d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                                        clipRule="evenodd"
+                                    />
+                                </svg>
+                            ),
+                            color: "bg-[#e68217]",
+                        },
+                        {
+                            value: counters.tours,
+                            suffix: "+",
+                            label: "Curated Tours",
+                            icon: (
+                                <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M8 5a1 1 0 100 2h5.586l-1.293 1.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L13.586 5H8zM12 15a1 1 0 100-2H6.414l1.293-1.293a1 1 0 10-1.414-1.414l-3 3a1 1 0 000 1.414l3 3a1 1 0 001.414-1.414L6.414 15H12z" />
+                                </svg>
+                            ),
+                            color: "bg-[#e68217]",
+                        },
+                        {
+                            value: counters.countries,
+                            suffix: "+",
+                            label: "Countries Covered",
+                            icon: (
+                                <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path
+                                        fillRule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM4.332 8.027a6.012 6.012 0 011.912-2.706C6.512 5.73 6.974 6 7.5 6A1.5 1.5 0 019 7.5V8a2 2 0 004 0 2 2 0 011.523-1.943A5.977 5.977 0 0116 10c0 .34-.028.675-.083 1H15a2 2 0 00-2 2v2.197A5.973 5.973 0 0110 16v-2a2 2 0 00-2-2 2 2 0 01-2-2 2 2 0 00-1.668-1.973z"
+                                        clipRule="evenodd"
+                                    />
+                                </svg>
+                            ),
+                            color: "bg-[#e68217]",
+                        },
+                    ].map((stat, index) => (
                         <motion.div
-                            className="relative flex justify-center lg:justify-start min-h-[250px] md:min-h-[350px] mt-8 lg:mt-40"
-                            variants={containerVariants}
+                            key={index}
+                            variants={statItemVariants}
+                            whileHover="hover"
+                            className="group"
                         >
-                            <motion.img
-                                src="https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156345/oliver-sjostrom-SDrAcUDJ-Qg-unsplash_ls01du.jpg"
-                                alt="Travel"
-                                className="w-full max-w-[280px] sm:max-w-[360px] h-[200px] sm:h-[250px] md:h-[300px] rounded-2xl shadow-xl object-cover border-4 border-white z-10 relative"
-                                variants={imageVariants}
-                                whileHover={{ scale: 1.02 }}
-                                transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                            />
-                            <motion.img
-                                src="https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156192/farhath-firous-vo0mwCg5FJc-unsplash_rsusxe.jpg"
-                                alt="Travel"
-                                className="hidden md:block absolute w-[200px] sm:w-[280px] h-[150px] sm:h-[200px] md:h-[250px] right-4 sm:right-20 top-16 sm:top-24 shadow-lg rounded-2xl border-4 border-white z-20"
-                                variants={floatingImageVariants}
-                                initial={{ rotate: 3 }}
-                                whileHover={{ rotate: 0, scale: 1.05 }}
-                                transition={{ type: "spring", stiffness: 300, damping: 10 }}
-                                custom={1}
-                            />
-
-                            <motion.img
-                                src="https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156206/visit-mirissa-beach_u26jbt.jpg"
-                                alt="Travel"
-                                className="hidden md:block absolute w-[150px] sm:w-[200px] h-[100px] sm:h-[150px] right-0 top-0 shadow-lg rounded-xl border-4 border-white z-30"
-                                variants={floatingImageVariants}
-                                initial={{ rotate: -6 }}
-                                whileHover={{ rotate: 0, scale: 1.05 }}
-                                transition={{ type: "spring", stiffness: 300, damping: 10 }}
-                                custom={2}
-                            />
-
-                            <motion.div
-                                className="absolute -bottom-10 -left-10 w-40 h-40 bg-blue-200 rounded-full opacity-70 z-0"
-                                variants={{
-                                    hidden: { scale: 0 },
-                                    visible: {
-                                        scale: 1,
-                                        transition: { delay: 0.4, type: "spring", stiffness: 100 }
-                                    }
-                                }}
-                            />
-                            <motion.div
-                                className="absolute -top-6 -right-6 w-36 h-36 bg-amber-200 rounded-full opacity-70 z-0"
-                                variants={{
-                                    hidden: { scale: 0 },
-                                    visible: {
-                                        scale: 1,
-                                        transition: { delay: 0.5, type: "spring", stiffness: 100 }
-                                    }
-                                }}
-                            />
+                            <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-200 group-hover:border-[#e68217] transition-all h-full">
+                                <div className="flex items-center gap-4 mb-6">
+                                    <div className="p-3 rounded-full bg-[#e68217] bg-opacity-10 group-hover:bg-opacity-20 transition-all duration-300">
+                                        {stat.icon}
+                                    </div>
+                                    <div className="text-left">
+                                        <motion.p className="text-4xl font-bold text-gray-900">
+                                            {stat.value}
+                                            <span className="text-[#e68217]">{stat.suffix}</span>
+                                        </motion.p>
+                                        <p className="text-gray-600 mt-1">{stat.label}</p>
+                                    </div>
+                                </div>
+                                <motion.div
+                                    initial="hidden"
+                                    animate="visible"
+                                    variants={progressBarVariants}
+                                    className={`h-1 ${stat.color} bg-opacity-30 rounded-full`}
+                                />
+                            </div>
                         </motion.div>
-                    </motion.div>
-
-                    <motion.div
-                        className="w-full lg:w-1/2 flex flex-col justify-center"
-                        variants={containerVariants}
-                    >
-                        <motion.div
-                            className="p-8 sm:p-10 rounded-3xl"
-                            variants={itemVariants}
-                        >
-                            <motion.div variants={itemVariants}>
-                                <motion.h2
-                                    className="text-3xl sm:text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-cyan-400 mb-2"
-                                    variants={itemVariants}
-                                >
-                                    We Recommend
-                                </motion.h2>
-                                <motion.h3
-                                    className="text-xl sm:text-2xl font-semibold text-gray-700 mb-6"
-                                    variants={itemVariants}
-                                >
-                                    Beautiful Destinations
-                                </motion.h3>
-                            </motion.div>
-
-                            <motion.div
-                                className="grid grid-cols-2 gap-4 sm:gap-6"
-                                variants={containerVariants}
-                            >
-                                {[
-                                    { value: "Every", label: "Month", image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156203/row-1-column-1_sjkwcv.jpg" },
-                                    { value: `${counters.travelers}+`, label: "Travelers", image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156224/row-1-column-2_mkcwzn.jpg" },
-                                    { value: `${counters.destinations}+`, label: "Destinations", image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156242/row-2-column-1_zzpqbm.jpg" },
-                                    { value: "24/7", label: "Support", image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156130/row-2-column-2_v3fssi.jpg" },
-                                ].map((item, index) => (
-                                    <motion.div
-                                        key={index}
-                                        className="relative p-5 sm:p-6 rounded-2xl overflow-hidden group"
-                                        variants={cardVariants}
-                                        custom={index}
-                                        whileHover="hover"
-                                    >
-                                        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 to-gray-800 opacity-90 group-hover:opacity-100 transition-opacity">
-                                            <img
-                                                src={item.image}
-                                                alt=""
-                                                className="w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity"
-                                            />
-                                        </div>
-                                        <div className="relative z-10">
-                                            <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
-                                                {item.value}
-                                            </p>
-                                            <p className="text-sm sm:text-base text-gray-300 mt-1 sm:mt-2">
-                                                {item.label}
-                                            </p>
-                                        </div>
-                                        <div className="absolute inset-0 border border-gray-600 rounded-2xl opacity-50 group-hover:opacity-100 group-hover:border-cyan-400 transition-all" />
-                                    </motion.div>
-                                ))}
-                            </motion.div>
-
-                            <motion.div
-                                variants={itemVariants}
-                                className="mt-8 sm:mt-10"
-                            >
-                                <motion.p
-                                    className="text-gray-600 font-medium mb-6 leading-relaxed"
-                                    variants={itemVariants}
-                                >
-                                    Welcome to LuckyA Tours, your gateway to unforgettable travel
-                                    experiences. We are dedicated to providing you with the best
-                                    tours and adventures around the world.
-                                </motion.p>
-                                <motion.button
-                                    className="bg-gradient-to-r from-blue-600 to-cyan-500 font-medium text-white px-6 py-3 rounded-full shadow-lg relative overflow-hidden group"
-                                    variants={itemVariants}
-                                    whileHover={{ scale: 1.05, boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.3)" }}
-                                    whileTap={{ scale: 0.95 }}
-                                >
-                                    <span className="relative z-10">Explore Our Tours</span>
-                                    <span className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity" />
-                                </motion.button>
-                            </motion.div>
-                        </motion.div>
-                    </motion.div>
+                    ))}
                 </motion.div>
             </div>
         </div>
