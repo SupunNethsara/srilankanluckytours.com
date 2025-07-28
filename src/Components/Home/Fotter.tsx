@@ -63,7 +63,7 @@ function Footer() {
 
                     <motion.div variants={itemVariants}>
                         <img
-                            src="Logo.png"
+                            src="/Logo.png"
                             alt="Sri Lankan Lucky Tours Logo"
                             className="w-40 h-16 mb-4 rounded-full shadow-lg"
                         />

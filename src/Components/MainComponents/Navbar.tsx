@@ -8,7 +8,8 @@ function Navbar() {
     const [scrolled, setScrolled] = useState<boolean>(false);
     const location = useLocation();
     const isGallery = location.pathname === '/gallery';
-
+    const  isanuradapura = location.pathname === '/tours/anuradaouratown';
+    const isConact = location.pathname === '/contact';
     const handleScroll = (id: string) => {
         const element = document.getElementById(id);
         if (element) {
@@ -25,14 +26,14 @@ function Navbar() {
     }, []);
 
     return (
-        <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled || isGallery ? 'bg-black/30 backdrop-blur-sm' : 'bg-transparent'}`}>
-            <div className="container mx-auto px-4 py-3 mt-3">
+        <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled || isGallery ||isanuradapura || isConact ? 'bg-black/30 backdrop-blur-sm' : 'bg-transparent'}`}>
+            <div className="container mx-auto px-4 py-3 mt-1">
                 <div className="flex items-center justify-between">
 
                     <div className="flex items-center ml-15">
                         <a href="#" className="text-2xl font-bold text-white">
                             <img
-                                src="Logo.png"
+                                src="/Logo.png"
                                 alt="Logo"
                                 className="w-25 h-10 rounded-full"
                             />

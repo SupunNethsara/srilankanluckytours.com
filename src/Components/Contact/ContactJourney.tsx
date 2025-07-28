@@ -13,7 +13,7 @@ const ContactJourney = () => {
           <div className="absolute inset-0 bg-black/60" />
         </div>
 
-        <div className="relative mt-6 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative mt-6 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 lg:mt-10">
           <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -68,8 +68,6 @@ const ContactJourney = () => {
                     hello@srilankatravel.com
                   </a>
                 </motion.div>
-
-                {/* Contact Card 3 */}
                 <motion.div
                     whileHover={{ y: -3 }}
                     className="bg-white/10 backdrop-blur-md rounded-lg p-4 border border-white/20 shadow-md md:col-span-2"
