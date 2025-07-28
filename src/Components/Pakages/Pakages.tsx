@@ -60,59 +60,100 @@ function Packages() {
             image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433296/85675971-acb3-4d22-b1a5-6b62b37b6e67_ilckhx.jpg",
             link: "/tours/anuradaouratown",
             duration: "1 Day",
-            price: "$85",
+            price: "$25-$28",
             highlights: ["Sacred Bodhi Tree", "Ancient Stupas", "UNESCO Site"]
         },
         {
             id: 2,
-            title: "10 DAYS CLASSIC TOUR",
-            subtitle: "Sri Lanka Highlights",
+            title: "12 DAYS CLASSIC TOUR",
+            subtitle: "Explore Culture, Nature & Beaches",
             image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433372/download_fej6ha.jpg",
             link: "/tours/classic-sri-lanka",
-            duration: "10 Days",
-            price: "$1200",
-            highlights: ["Cultural Triangle", "Tea Country", "Beaches"]
-        },
+            duration: "12 Days",
+            price: "$600",
+            highlights: [
+                "Wilpattu Safari & Anuradhapura Heritage",
+                "Trincomalee & Pigeon Island Snorkeling",
+                "Sigiriya Rock & Dambulla Caves",
+                "Elephant Safari & Traditional Cooking",
+                "Scenic Train Ride to Nuwara Eliya & Ella",
+                "Southern Beaches: Hiriketiya, Ahangama, Weligama"
+            ]
+        }
+,
         {
             id: 3,
             title: "05 DAYS SIGHTSEEING",
-            subtitle: "Quick Adventure",
+            subtitle: "5 Days Cultural & Nature Escape",
             image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433901/dream_holiday_srilanka_manifest_szutlb.jpg",
             link: "/tours/quick-adventure",
             duration: "5 Days",
-            price: "$650",
-            highlights: ["Sigiriya Rock", "Dambulla Caves", "Kandy"]
-        },
+            price: "$320",
+            highlights: [
+                "Sigiriya & Elephant Safari",
+                "Polonnaruwa Ancient City",
+                "Kandy Cultural Hub",
+                "Scenic Train to Ella",
+                "Departure from Colombo"
+            ]
+        }
+,
         {
             id: 4,
             title: "NATURE TOUR",
-            subtitle: "Wildlife & Landscapes",
+            subtitle: "20 Days of Wildlife, Heritage & Coastline",
             image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433221/be3dd213-75ab-4eef-bc48-9baf64f3c480_feyppf.jpg",
             link: "/tours/nature-wildlife",
-            duration: "7 Days",
+            duration: "20 Days",
             price: "$950",
-            highlights: ["Yala Safari", "Horton Plains", "Waterfalls"]
-        },
+            highlights: [
+                "Wilpattu Safari & Anuradhapura Heritage",
+                "Trincomalee Beaches & Coral Islands",
+                "Sigiriya Rock Fortress & Mihinthale Sunset",
+                "Kandy Temple & Scenic Train Rides",
+                "Ella Adventures & Nuwara Eliya Hills",
+                "Southern Beaches: Hiriketiya, Mirissa, Weligama",
+                "Galle Fort & Coastal Heritage"
+            ]
+        }
+,
         {
             id: 5,
             title: "CULTURE TOUR",
-            subtitle: "8 Days Heritage Trail",
+            subtitle: "8 Days Culture Tour across Sri Lanka",
             image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433092/If_you_are_headed_to_Sri_Lanka_make_sure_to_check_czjxd7.jpg",
             link: "/tours/cultural-heritage",
             duration: "8 Days",
-            price: "$1100",
-            highlights: ["Anuradhapura", "Polonnaruwa", "Galle Fort"]
-        },
+            price: "$480",
+            highlights: [
+                "Colombo Arrival",
+                "Anuradhapura",
+                "Sigiriya Rock Fortress",
+                "Kandy Cultural City",
+                "Scenic Train to Ella",
+                "Ella Adventure",
+                "Galle & Southern Coast",
+                "Departure from Colombo"
+            ]
+        }
+,
         {
             id: 6,
             title: "WILPATTU SAFARI",
-            subtitle: "Jeep Wildlife Adventure",
+            subtitle: "Jeep Wildlife Adventure in Wilpattu National Park",
             image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433838/Sri_lanka__kaksmy.jpg",
             link: "/tours/wilpattu-safari",
             duration: "1 Day",
-            price: "$120",
-            highlights: ["Leopard Spotting", "Bird Watching", "National Park"]
+            price: "$50 - $120",
+            highlights: [
+                "Morning & Evening Safari Options",
+                "Over 350 Leopards in the Park",
+                "Bird Watching & Nature Trails",
+                "Half-Day & Full-Day Safari Packages",
+                "Includes Private Jeep, Guide, Meals & Water"
+            ]
         }
+
     ];
 
     return (
