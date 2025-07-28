@@ -152,7 +152,7 @@ function HomeHero() {
           initial="hidden"
           animate={controls}
           variants={containerVariants}
-          className="md:relative h-full container mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center justify-between pt-16 md:pt-0"
+          className="md:relative h-full container mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center justify-between pt-16 md:pt-0 "
         >
           <div className="w-full md:w-1/2 z-10 p-4 md:p-8 lg:p-12 space-y-4 md:space-y-8 text-white">
             <motion.div

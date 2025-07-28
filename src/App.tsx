@@ -5,6 +5,7 @@ import Home from "./Components/Home/Home.tsx";
 import Pakages from "./Components/Pakages/Pakages.tsx";
 import GallerySection from "./Components/Gallery/GalleySection.tsx";
 import ContactJourney from "./Components/Contact/ContactJourney.tsx";
+import AnuradapuraDayTours from "./Components/Pakages/Components/AnuradapuraDayTours.tsx";
 
 
 
@@ -16,6 +17,7 @@ function App() {
         <Route path="pakages" element={<Pakages />} />
         <Route path="gallery" element={<GallerySection/>} />
         <Route path="contact" element={<ContactJourney/>} />
+          <Route path="/tours/anuradaouratown" element={<AnuradapuraDayTours />} />
       </Route>
     </Routes>
   );
