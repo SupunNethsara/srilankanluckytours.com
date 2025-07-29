@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { FiMenu, FiX, FiSearch, FiUser, FiHeart } from 'react-icons/fi';
-import { FiMap, FiImage, FiHome , FiBriefcase, FiInfo, FiMail, FiCalendar } from 'react-icons/fi';
+import { FiMap, FiImage, FiHome, FiBriefcase, FiInfo, FiMail, FiCalendar } from 'react-icons/fi';
 import { Link, useLocation } from "react-router-dom";
 
 function Navbar() {
@@ -8,8 +8,8 @@ function Navbar() {
     const [scrolled, setScrolled] = useState<boolean>(false);
     const location = useLocation();
     const isGallery = location.pathname === '/gallery';
-    const  isanuradapura = location.pathname === '/tours/anuradaouratown';
-    const isConact = location.pathname === '/contact';
+    const isAnuradhapura = location.pathname === '/tours/anuradaouratown';
+    const isContact = location.pathname === '/contact';
     const handleScroll = (id: string) => {
         const element = document.getElementById(id);
         if (element) {
@@ -25,8 +25,28 @@ function Navbar() {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+
+    const getLinkStyle = (path: string) => {
+        const isActive = location.pathname === path;
+        return `transition-colors font-medium cursor-pointer ${
+            isActive
+                ? 'text-[#e68217] font-semibold border-b-2 border-[#e68217] pb-1'
+                : 'text-white hover:text-[#e68217]'
+        }`;
+    };
+
+
+    const getMobileLinkStyle = (path: string) => {
+        const isActive = location.pathname === path;
+        return `flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all ${
+            isActive
+                ? 'bg-[#e68217]/20 text-[#e68217]'
+                : 'text-white hover:bg-white/10'
+        }`;
+    };
+
     return (
-        <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled || isGallery ||isanuradapura || isConact ? 'bg-black/30 backdrop-blur-sm' : 'bg-transparent'}`}>
+        <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled || isGallery || isAnuradhapura || isContact ? 'bg-black/30 backdrop-blur-sm' : 'bg-transparent'}`}>
             <div className="container mx-auto px-4 py-3 mt-1">
                 <div className="flex items-center justify-between">
 
@@ -41,12 +61,24 @@ function Navbar() {
                     </div>
 
                     <div className="hidden md:flex justify-center flex-grow space-x-8" style={{ fontFamily: 'Lato, sans-serif' }}>
-                        <Link to="/" className="text-white hover:text-[#e68217] transition-colors font-medium cursor-pointer">Home</Link>
-                        <a onClick={() => handleScroll("about")} className="text-white hover:text-[#e68217] transition-colors font-medium cursor-pointer">About Us</a>
-                        <a onClick={() => handleScroll("destinations")} className="text-white hover:text-[#e68217] transition-colors font-medium cursor-pointer">Destinations</a>
-                        <Link to="/pakages" className="text-white hover:text-[#e68217] transition-colors font-medium cursor-pointer">Packages</Link>
-                        <Link to="/gallery" className="text-white hover:text-[#e68217] transition-colors font-medium cursor-pointer">Gallery</Link>
-                        <Link to="/contact" className="text-white hover:text-[#e68217] transition-colors font-medium cursor-pointer">Contact</Link>
+                        <Link to="/" className={getLinkStyle('/')}>
+                            Home
+                        </Link>
+                        <a onClick={() => handleScroll("about")} className={getLinkStyle('')}>
+                            About Us
+                        </a>
+                        <a onClick={() => handleScroll("destinations")} className={getLinkStyle('')}>
+                            Destinations
+                        </a>
+                        <Link to="/pakages" className={getLinkStyle('/pakages')}>
+                            Packages
+                        </Link>
+                        <Link to="/gallery" className={getLinkStyle('/gallery')}>
+                            Gallery
+                        </Link>
+                        <Link to="/contact" className={getLinkStyle('/contact')}>
+                            Contact
+                        </Link>
                     </div>
 
                     <div className="hidden md:flex items-center space-x-6">
@@ -78,27 +110,27 @@ function Navbar() {
                     <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
                     <div className={`z-50 absolute top-20 right-4 w-[calc(100%-2rem)] max-w-sm bg-black/80 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 ${isOpen ? 'translate-y-0' : '-translate-y-4'}`}>
                         <div className="p-4 space-y-1">
-                            <Link to="/" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
+                            <Link to="/" className={getMobileLinkStyle('/')}>
                                 <FiHome className="w-5 h-5 opacity-70" />
                                 <span>Home</span>
                             </Link>
-                            <a onClick={() => handleScroll("about")} className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
+                            <a onClick={() => handleScroll("about")} className={getMobileLinkStyle('')}>
                                 <FiInfo className="w-5 h-5 opacity-70" />
                                 <span>About Us</span>
                             </a>
-                            <a onClick={() => handleScroll("destinations")} className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
+                            <a onClick={() => handleScroll("destinations")} className={getMobileLinkStyle('')}>
                                 <FiMap className="w-5 h-5 opacity-70" />
                                 <span>Destinations</span>
                             </a>
-                            <Link to="/pakages" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
+                            <Link to="/pakages" className={getMobileLinkStyle('/pakages')}>
                                 <FiBriefcase className="w-5 h-5 opacity-70" />
                                 <span>Packages</span>
                             </Link>
-                            <Link to="/gallery" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
+                            <Link to="/gallery" className={getMobileLinkStyle('/gallery')}>
                                 <FiImage className="w-5 h-5 opacity-70" />
                                 <span>Gallery</span>
                             </Link>
-                            <Link to="/contact" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
+                            <Link to="/contact" className={getMobileLinkStyle('/contact')}>
                                 <FiMail className="w-5 h-5 opacity-70" />
                                 <span>Contact</span>
                             </Link>
