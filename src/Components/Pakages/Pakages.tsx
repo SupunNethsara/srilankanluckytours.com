@@ -27,7 +27,7 @@ function Packages() {
         }
     };
 
-    const itemVariants : any = {
+    const itemVariants: { [key: string]: any } = {
         hidden: { y: 30, opacity: 0 },
         visible: {
             y: 0,
@@ -36,18 +36,18 @@ function Packages() {
                 type: "spring",
                 stiffness: 120,
                 damping: 20,
-                duration: 0.6
+                duration: 0.6 as const
             }
         }
     };
 
-    const cardHoverVariants : any = {
+    const cardHoverVariants  = {
         hover: {
             y: -8,
             boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.25)",
             transition: {
                 duration: 0.3,
-                ease: "easeOut"
+                ease: "easeOut" as const
             }
         }
     };
@@ -110,7 +110,7 @@ function Packages() {
             title: "NATURE TOUR",
             subtitle: "20 Days of Wildlife, Heritage & Coastline",
             image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433221/be3dd213-75ab-4eef-bc48-9baf64f3c480_feyppf.jpg",
-            link: "/tours/nature-wildlife",
+            link: "/tours/twenty-days",
             duration: "20 Days",
             price: "$950",
             highlights: [
@@ -129,7 +129,7 @@ function Packages() {
             title: "CULTURE TOUR",
             subtitle: "8 Days Culture Tour across Sri Lanka",
             image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433092/If_you_are_headed_to_Sri_Lanka_make_sure_to_check_czjxd7.jpg",
-            link: "/tours/cultural-heritage",
+            link: "/tours/eight-days",
             duration: "8 Days",
             price: "$480",
             highlights: [
@@ -149,7 +149,7 @@ function Packages() {
             title: "WILPATTU SAFARI",
             subtitle: "Jeep Wildlife Adventure in Wilpattu National Park",
             image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433838/Sri_lanka__kaksmy.jpg",
-            link: "/tours/wilpattu-safari",
+            link: "/tours/wilpattu",
             duration: "1 Day",
             price: "$50 - $120",
             highlights: [

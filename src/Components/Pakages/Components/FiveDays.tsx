@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Footer from "../../Home/Fotter.tsx";
 
 const FiveDays = () => {
-    const [expandedDay, setExpandedDay] = useState<number | null>(1);
+    const [expandedDay, setExpandedDay] = useState<number | null>(null);
     const [activeTab, setActiveTab] = useState<'itinerary' | 'pricing' | 'inclusions'>('itinerary');
 
     const tourData = {

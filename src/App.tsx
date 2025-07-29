@@ -8,6 +8,9 @@ import ContactJourney from "./Components/Contact/ContactJourney.tsx";
 import AnuradapuraDayTours from "./Components/Pakages/Components/AnuradapuraDayTours.tsx";
 import TwelveDays from "./Components/Pakages/Components/TwelveDays.tsx";
 import FiveDays from "./Components/Pakages/Components/FiveDays.tsx";
+import TwentyDays from "./Components/Pakages/Components/TwentyDays.tsx";
+import EightDayTour from "./Components/Pakages/Components/EightDayTour.tsx";
+import Wilpattu from "./Components/Pakages/Components/Wilpattu.tsx";
 
 
 
@@ -22,6 +25,9 @@ function App() {
           <Route path="/tours/anuradapuratown" element={<AnuradapuraDayTours />} />
           <Route path="/tours/12-days-classic" element={<TwelveDays />} />
         <Route path="/tours/five-days" element={<FiveDays />} />
+        <Route path="/tours/twenty-days" element={<TwentyDays />} />
+        <Route path="/tours/eight-days" element={<EightDayTour />} />
+        <Route path="/tours/wilpattu" element={<Wilpattu />} />
       </Route>
     </Routes>
   );

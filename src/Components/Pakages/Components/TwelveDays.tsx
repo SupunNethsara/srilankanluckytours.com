@@ -160,7 +160,7 @@ const TwelveDayTour = () => {
                 title: "Departure",
                 description: "Farewell to Sri Lanka",
                 icon: <FaBus className="text-gray-500" />,
-                image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753768256/17_BEST_Things_to_do_in_Trincomalee_Sri_Lanka_wgdygr.jpg",
+                image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753781290/Catch_the_perfect_wave_on_Sri_Lanka_s_world-class_sliwxg.jpg",
                 activities: []
             }
         ]
