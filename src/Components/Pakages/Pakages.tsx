@@ -56,19 +56,26 @@ function Packages() {
         {
             id: 1,
             title: "ANURADHAPURA DAY TOUR",
-            subtitle: "Ancient City Exploration",
+            subtitle: "Explore Sri Lanka’s Ancient Capital",
             image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433296/85675971-acb3-4d22-b1a5-6b62b37b6e67_ilckhx.jpg",
-            link: "/tours/anuradaouratown",
+            link: "/tours/anuradapuratown",
             duration: "1 Day",
-            price: "$25-$28",
-            highlights: ["Sacred Bodhi Tree", "Ancient Stupas", "UNESCO Site"]
-        },
+            price: "$25 - $28",
+            highlights: [
+                "Sacred Sri Maha Bodhi Tree",
+                "Ancient Dagobas & Temples",
+                "UNESCO World Heritage Site",
+                "Personal Guide & Private Vehicle",
+                "Morning and Afternoon Tour Options"
+            ]
+        }
+,
         {
             id: 2,
             title: "12 DAYS CLASSIC TOUR",
             subtitle: "Explore Culture, Nature & Beaches",
             image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433372/download_fej6ha.jpg",
-            link: "/tours/classic-sri-lanka",
+            link: "/tours/12-days-classic",
             duration: "12 Days",
             price: "$600",
             highlights: [
@@ -86,7 +93,7 @@ function Packages() {
             title: "05 DAYS SIGHTSEEING",
             subtitle: "5 Days Cultural & Nature Escape",
             image: "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433901/dream_holiday_srilanka_manifest_szutlb.jpg",
-            link: "/tours/quick-adventure",
+            link: "/tours/five-days",
             duration: "5 Days",
             price: "$320",
             highlights: [
@@ -219,7 +226,6 @@ function Packages() {
                                 variants={cardHoverVariants}
                                 className="relative h-full flex flex-col bg-white/5 backdrop-blur-sm rounded-xl overflow-hidden border border-white/10"
                             >
-                                {/* Image */}
                                 <div className="relative h-60 overflow-hidden">
                                     <motion.img
                                         src={tour.image}
@@ -237,7 +243,6 @@ function Packages() {
                                     </div>
                                 </div>
 
-                                {/* Content */}
                                 <div className="p-6 flex flex-col flex-grow">
                                     <div className="flex items-center gap-1 mb-3">
                                         {[...Array(5)].map((_, i) => (
