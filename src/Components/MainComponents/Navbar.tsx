@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { FiMenu, FiX, FiSearch, FiUser, FiHeart } from 'react-icons/fi';
-import { FiMap, FiCompass, FiBriefcase, FiInfo, FiMail, FiCalendar } from 'react-icons/fi';
+import { FiMap, FiImage, FiHome , FiBriefcase, FiInfo, FiMail, FiCalendar } from 'react-icons/fi';
 import { Link, useLocation } from "react-router-dom";
 
 function Navbar() {
@@ -69,7 +69,7 @@ function Navbar() {
                             onClick={() => setIsOpen(!isOpen)}
                             className="text-white focus:outline-none"
                         >
-                            {isOpen ? <FiX className="w-6 h-6" /> : <FiMenu className="w-6 h-6" />}
+                            {isOpen ? <FiX className="w-6 h-6 " /> : <FiMenu className="w-6 h-6" />}
                         </button>
                     </div>
                 </div>
@@ -78,26 +78,30 @@ function Navbar() {
                     <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
                     <div className={`z-50 absolute top-20 right-4 w-[calc(100%-2rem)] max-w-sm bg-black/80 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 ${isOpen ? 'translate-y-0' : '-translate-y-4'}`}>
                         <div className="p-4 space-y-1">
-                            <a href="#" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
+                            <Link to="/" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
+                                <FiHome className="w-5 h-5 opacity-70" />
+                                <span>Home</span>
+                            </Link>
+                            <a onClick={() => handleScroll("about")} className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
+                                <FiInfo className="w-5 h-5 opacity-70" />
+                                <span>About Us</span>
+                            </a>
+                            <a onClick={() => handleScroll("destinations")} className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
                                 <FiMap className="w-5 h-5 opacity-70" />
                                 <span>Destinations</span>
                             </a>
-                            <a href="#" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
-                                <FiCompass className="w-5 h-5 opacity-70" />
-                                <span>Experiences</span>
-                            </a>
-                            <a href="#" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
+                            <Link to="/pakages" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
                                 <FiBriefcase className="w-5 h-5 opacity-70" />
                                 <span>Packages</span>
-                            </a>
-                            <a href="#" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
-                                <FiInfo className="w-5 h-5 opacity-70" />
-                                <span>About</span>
-                            </a>
-                            <a href="#" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
+                            </Link>
+                            <Link to="/gallery" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
+                                <FiImage className="w-5 h-5 opacity-70" />
+                                <span>Gallery</span>
+                            </Link>
+                            <Link to="/contact" className="flex items-center gap-3 text-white hover:bg-white/10 px-4 py-3 rounded-xl font-medium transition-all">
                                 <FiMail className="w-5 h-5 opacity-70" />
                                 <span>Contact</span>
-                            </a>
+                            </Link>
                         </div>
 
                         <div className="border-t border-white/10 mx-4" />
