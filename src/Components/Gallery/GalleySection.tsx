@@ -5,18 +5,26 @@ const GallerySection = () => {
     const [activeFilter, setActiveFilter] = useState('all');
 
     const galleryItems = [
-        { id: 1, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433296/85675971-acb3-4d22-b1a5-6b62b37b6e67_ilckhx.jpg', category: 'nature' },
-        { id: 2, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433372/download_fej6ha.jpg', category: 'culture' },
-        { id: 3, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433901/dream_holiday_srilanka_manifest_szutlb.jpg', category: 'adventure' },
-        { id: 4, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433221/be3dd213-75ab-4eef-bc48-9baf64f3c480_feyppf.jpg', category: 'nature' },
-        { id: 5, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433092/If_you_are_headed_to_Sri_Lanka_make_sure_to_check_czjxd7.jpg', category: 'culture' },
-        { id: 6, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753433838/Sri_lanka__kaksmy.jpg', category: 'wildlife' },
-        { id: 7, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156345/oliver-sjostrom-SDrAcUDJ-Qg-unsplash_ls01du.jpg', category: 'adventure' },
-        { id: 8, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156192/farhath-firous-vo0mwCg5FJc-unsplash_rsusxe.jpg', category: 'culture' },
-        { id: 9, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156206/visit-mirissa-beach_u26jbt.jpg', category: 'nature' },
-        { id: 10, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753431649/IMG_2365_ya7blv.jpg', category: 'wildlife' },
-        { id: 11, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156203/row-1-column-1_sjkwcv.jpg', category: 'adventure' },
-        { id: 12, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156224/row-1-column-2_mkcwzn.jpg', category: 'culture' },
+        { id: 1, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794722/IMG_2628_unnvab.jpg', category: 'culture' },
+        { id: 2, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794813/IMG_4383_ebipxe.jpg', category: 'culture' },
+        { id: 3, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794865/IMG_1805_o7temk.jpg', category: 'adventure' },
+        { id: 4, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794780/IMG_1241_fqdfqr.jpg', category: 'nature' },
+        { id: 5, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794842/IMG_4462_dmhq9s.jpg', category: 'culture' },
+        { id: 6, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794847/IMG_1813_tc7jz4.jpg', category: 'wildlife' },
+        { id: 7, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794799/IMG_3573_hhto7l.jpg', category: 'adventure' },
+        { id: 8, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794826/IMG_1811_e7uhee.jpg', category: 'wildlife' },
+        { id: 9, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794721/IMG_2631_ghhyxv.jpg', category: 'nature' },
+        { id: 10, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794715/IMG_0542_vmbfna.jpg', category: 'wildlife' },
+        { id: 11, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794672/IMG_2012_tqpoao.jpg', category: 'adventure' },
+        { id: 12, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794744/IMG_0671_m5efd0.jpg', category: 'culture' },
+        { id: 13, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794754/IMG_0666_c7do5t.jpg', category: 'adventure' },
+        { id: 14, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794782/IMG_4220_migc39.jpg', category: 'wildlife' },
+        { id: 15, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794794/IMG_1775_mrjfz4.jpg', category: 'adventure' },
+        { id: 16, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794730/IMG_0546_q8tm1r.jpg', category: 'adventure' },
+        { id: 17, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794813/IMG_4226_ywkcg6.jpg', category: 'wildlife' },
+        { id: 18, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794676/IMG_1841_ubkw5v.jpg', category: 'nature' },
+        { id: 19, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794675/IMG_2376_d3aqls.jpg', category: 'culture' },
+        { id: 20, src: 'https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794754/IMG_3429_vdpwvr.jpg', category: 'wildlife' },
     ];
 
     const filteredItems = activeFilter === 'all'
