@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StarIcon, MapPinIcon, ArrowRightIcon } from '@heroicons/react/24/solid';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import {Link} from "react-router-dom";
 
 const TopDestinations = () => {
   const [ref, inView] = useInView({
@@ -19,6 +20,7 @@ const TopDestinations = () => {
       rating: 4.8,
       price: 680,
       reviews: 890,
+      link: "arugambay",
       tags: ["Beach" ,  "Popular"]
     },
     {
@@ -28,6 +30,7 @@ const TopDestinations = () => {
       rating: 4.8,
       price: 980,
       reviews: 864,
+      link: "Willpattu",
       tags: ["Adventure", "Popular", "Luxury"]
     },
     {
@@ -211,9 +214,12 @@ const TopDestinations = () => {
                     </div>
                     <div className="flex justify-between items-center">
                       <div className="text-right">
-                        <button className="mt-1 text-[#e68217] hover:text-orange-700 text-sm font-medium flex items-center">
-                          Explore <ArrowRightIcon className="h-4 w-4 ml-1" />
-                        </button>
+                        <Link to={destination.link || '#'}>
+                          <button className="mt-1 text-[#e68217] hover:text-orange-700 text-sm font-medium flex items-center">
+                            Explore <ArrowRightIcon className="h-4 w-4 ml-1" />
+                          </button>
+                        </Link>
+
                       </div>
                     </div>
                   </div>

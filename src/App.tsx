@@ -11,6 +11,8 @@ import FiveDays from "./Components/Pakages/Components/FiveDays.tsx";
 import TwentyDays from "./Components/Pakages/Components/TwentyDays.tsx";
 import EightDayTour from "./Components/Pakages/Components/EightDayTour.tsx";
 import Wilpattu from "./Components/Pakages/Components/Wilpattu.tsx";
+import ArugamBayGallery from "./Components/Locations/ArugamBayGallery.tsx";
+import Willpattu from "./Components/Locations/Willpattu.tsx";
 
 
 
@@ -28,6 +30,8 @@ function App() {
         <Route path="/tours/twenty-days" element={<TwentyDays />} />
         <Route path="/tours/eight-days" element={<EightDayTour />} />
         <Route path="/tours/wilpattu" element={<Wilpattu />} />
+        <Route path="arugambay" element={<ArugamBayGallery />} />
+        <Route path="Willpattu" element={<Willpattu />} />
       </Route>
     </Routes>
   );
