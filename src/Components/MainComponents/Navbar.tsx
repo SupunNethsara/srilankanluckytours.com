@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import emailjs from '@emailjs/browser';
 import { FiMenu, FiX, FiSearch, FiUser, FiHeart } from "react-icons/fi";
 import {
   FiMap,
@@ -11,11 +12,13 @@ import {
 } from "react-icons/fi";
 import { Link, useLocation } from "react-router-dom";
 import BookingModal from "./BookingModal.tsx";
+import ToastNotification from "./ToastNotification.tsx";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [showBookingModal, setShowBookingModal] = useState<boolean>(false);
+  const [showToast, setShowToast] = useState<boolean>(false);
   const location = useLocation();
   const isGallery = location.pathname === "/gallery";
   const isAnuradhapura = location.pathname === "/tours/anuradaouratown";
@@ -27,9 +30,36 @@ function Navbar() {
     }
   };
 
-  const handleSubmitBooking = (formData: any) => {
-    console.log("Booking submitted:", formData);
-    setShowBookingModal(false);
+  const handleSubmitBooking = async (formData: any) => {
+    try {
+      const templateParams = {
+        customer_name: formData.name,
+        customer_email: formData.email,
+        customer_phone: formData.mobile,
+        customer_country: formData.country,
+        travel_date: formData.travelDate,
+        departure_date: formData.departureDate,
+        adults: formData.adults,
+        children: formData.children,
+        message: formData.message,
+        submitted_at: new Date().toLocaleString()
+      };
+
+      const response = await emailjs.send(
+        '',
+        '',
+        templateParams,
+        ''
+      );
+
+      console.log('Email successfully sent!', response);
+      setShowBookingModal(false);
+      setShowToast(true);
+      window.location.reload();
+
+    } catch (error) {
+      console.error('Failed to send email:', error);
+    }
   };
   useEffect(() => {
     const handleScroll = () => {
@@ -210,6 +240,12 @@ function Navbar() {
         isOpen={showBookingModal}
         onClose={() => setShowBookingModal(false)}
         onSubmit={handleSubmitBooking}
+      />
+
+      <ToastNotification
+        message="Booking request submitted successfully!"
+        show={showToast}
+        onClose={() => setShowToast(false)}
       />
     </>
   );
