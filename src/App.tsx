@@ -1,4 +1,3 @@
-
 import { Routes, Route } from "react-router-dom";
 import MainSection from "./Components/MainComponents/MainSection.tsx";
 import Home from "./Components/Home/Home.tsx";
@@ -18,32 +17,37 @@ import GalleFort from "./Components/Locations/GalleFort.tsx";
 import Ambuluwawa from "./Components/Locations/Ambuluwawa.tsx";
 import Kandy from "./Components/Locations/Kandy.tsx";
 import NuwaraEliya from "./Components/Locations/NuwaraEliya.tsx";
-
-
+import ScrollToTop from "./Components/MainComponents/ScrollToTop.tsx";
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<MainSection />}>
-        <Route index element={<Home />} />
-        <Route path="pakages" element={<Pakages />} />
-        <Route path="gallery" element={<GallerySection/>} />
-        <Route path="contact" element={<ContactJourney/>} />
-          <Route path="/tours/anuradapuratown" element={<AnuradapuraDayTours />} />
+    <>
+      <ScrollToTop/>
+      <Routes>
+        <Route path="/" element={<MainSection />}>
+          <Route index element={<Home />} />
+          <Route path="pakages" element={<Pakages />} />
+          <Route path="gallery" element={<GallerySection />} />
+          <Route path="contact" element={<ContactJourney />} />
+          <Route
+            path="/tours/anuradapuratown"
+            element={<AnuradapuraDayTours />}
+          />
           <Route path="/tours/12-days-classic" element={<TwelveDays />} />
-        <Route path="/tours/five-days" element={<FiveDays />} />
-        <Route path="/tours/twenty-days" element={<TwentyDays />} />
-        <Route path="/tours/eight-days" element={<EightDayTour />} />
-        <Route path="/tours/wilpattu" element={<Wilpattu />} />
-        <Route path="arugambay" element={<ArugamBayGallery />} />
-        <Route path="Willpattu" element={<Willpattu />} />
-        <Route path="Ella" element={<EllaLocation />} />
-        <Route path="GalleFort" element={<GalleFort/>}/>
-        <Route path="Ambuluwawa" element={<Ambuluwawa/>}/>
-        <Route path="Kandy" element={<Kandy/>}/>
-        <Route path="NuwaraEliya" element={<NuwaraEliya/>}/>
-      </Route>
-    </Routes>
+          <Route path="/tours/five-days" element={<FiveDays />} />
+          <Route path="/tours/twenty-days" element={<TwentyDays />} />
+          <Route path="/tours/eight-days" element={<EightDayTour />} />
+          <Route path="/tours/wilpattu" element={<Wilpattu />} />
+          <Route path="arugambay" element={<ArugamBayGallery />} />
+          <Route path="Willpattu" element={<Willpattu />} />
+          <Route path="Ella" element={<EllaLocation />} />
+          <Route path="GalleFort" element={<GalleFort />} />
+          <Route path="Ambuluwawa" element={<Ambuluwawa />} />
+          <Route path="Kandy" element={<Kandy />} />
+          <Route path="NuwaraEliya" element={<NuwaraEliya />} />
+        </Route>
+      </Routes>
+    </>
   );
 }
 
