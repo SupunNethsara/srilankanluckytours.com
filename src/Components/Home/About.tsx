@@ -61,16 +61,16 @@ function About() {
 
             const interval = setInterval(() => {
                 setCounters((prev) => {
-                    const newTravelers = Math.min(prev.travelers + 50, 10000);
+                    const newTravelers = Math.min(prev.travelers + 50, 3000);
                     const newDestinations = Math.min(prev.destinations + 2, 150);
                     const newTours = Math.min(prev.tours + 1, 50);
-                    const newCountries = Math.min(prev.countries + 1, 30);
+                    const newCountries = Math.min(prev.countries + 1, 15);
 
                     if (
-                        newTravelers === 10000 &&
+                        newTravelers === 3000 &&
                         newDestinations === 150 &&
                         newTours === 50 &&
-                        newCountries === 30
+                        newCountries === 15
                     ) {
                         clearInterval(interval);
                     }
@@ -100,7 +100,7 @@ function About() {
                     <div
                         className="absolute inset-0 bg-cover bg-center z-0"
                         style={{
-                            backgroundImage: "url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753255658/Kandy_Sri_Lanka_ksv41t.jpg')"
+                            backgroundImage: "url('https://res.cloudinary.com/dd1wrgirm/image/upload/v1753688988/4c6f73ed-1ff8-46a0-b8ce-b2e902307d29_swnhsj.jpg')"
                         }}
                     />
                     <div className="absolute inset-0 bg-black/40 z-5"></div>

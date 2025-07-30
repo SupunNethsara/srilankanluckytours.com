@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StarIcon, MapPinIcon, ArrowRightIcon } from '@heroicons/react/24/solid';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import {Link} from "react-router-dom";
 
 const TopDestinations = () => {
   const [ref, inView] = useInView({
@@ -19,6 +20,7 @@ const TopDestinations = () => {
       rating: 4.8,
       price: 680,
       reviews: 890,
+      link: "arugambay",
       tags: ["Beach" ,  "Popular"]
     },
     {
@@ -28,6 +30,7 @@ const TopDestinations = () => {
       rating: 4.8,
       price: 980,
       reviews: 864,
+      link: "Willpattu",
       tags: ["Adventure", "Popular", "Luxury"]
     },
     {
@@ -37,6 +40,7 @@ const TopDestinations = () => {
       rating: 4.7,
       price: 620,
       reviews: 543,
+      link: "Ella",
       tags: [ "Hiking", "Adventure"]
     },
     {
@@ -46,6 +50,7 @@ const TopDestinations = () => {
       rating: 4.6,
       price: 560,
       reviews: 798,
+      link:"GalleFort",
       tags: [ "UNESCO", "Cultural"]
     },
     {
@@ -55,6 +60,7 @@ const TopDestinations = () => {
       rating: 4.9,
       price: 870,
       reviews: 1220,
+      link:"Ambuluwawa",
       tags: ["Adventure", "Popular", "Luxury"]
     },
     {
@@ -64,6 +70,7 @@ const TopDestinations = () => {
       rating: 4.7,
       price: 690,
       reviews: 940,
+      link:"Kandy",
       tags: ["Cultural", "UNESCO", "Popular"]
     },
     {
@@ -73,6 +80,7 @@ const TopDestinations = () => {
       rating: 4.8,
       price: 720,
       reviews: 698,
+      link:"NuwaraEliya",
       tags: [ "Colonial", "Popular"]
     },
     {
@@ -82,6 +90,7 @@ const TopDestinations = () => {
       rating: 4.9,
       price: 800,
       reviews: 1045,
+      link:"/tours/anuradapuratown",
       tags: [ "UNESCO", "Cultural", "Popular"]
     }
   ];
@@ -211,9 +220,12 @@ const TopDestinations = () => {
                     </div>
                     <div className="flex justify-between items-center">
                       <div className="text-right">
-                        <button className="mt-1 text-[#e68217] hover:text-orange-700 text-sm font-medium flex items-center">
-                          Explore <ArrowRightIcon className="h-4 w-4 ml-1" />
-                        </button>
+                        <Link to={destination.link || '#'}>
+                          <button className="mt-1 text-[#e68217] hover:text-orange-700 text-sm font-medium flex items-center">
+                            Explore <ArrowRightIcon className="h-4 w-4 ml-1" />
+                          </button>
+                        </Link>
+
                       </div>
                     </div>
                   </div>
