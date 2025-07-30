@@ -398,12 +398,12 @@ const FiveDays = () => {
                         viewport={{ once: true }}
                         className="flex flex-col sm:flex-row justify-center gap-4"
                     >
-                        <button className="px-8 py-4 bg-white text-amber-600 font-bold rounded-full hover:bg-gray-100 transition-colors shadow-lg">
-                            Book Now
-                        </button>
-                        <button className="px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white/10 transition-colors">
-                            Contact Us
-                        </button>
+                      <button className="px-8 py-4 bg-white text-amber-600 font-bold rounded-full hover:bg-gray-100 transition-colors shadow-lg">
+                        Book Now
+                      </button>
+                      <button className="px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white/10 transition-colors">
+                        Contact Us
+                      </button>
                     </motion.div>
                 </div>
             </div>

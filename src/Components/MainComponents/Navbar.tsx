@@ -94,7 +94,7 @@ function Navbar() {
       >
         <div className="container mx-auto px-4 py-3 mt-1">
           <div className="flex items-center justify-between">
-            <div className="flex items-center ml-15">
+            <div className="flex items-center md:ml-15">
               <a href="#" className="text-2xl font-bold text-white">
                 <img
                   src="/Logo.png"
@@ -226,7 +226,7 @@ function Navbar() {
 
                 <button
                   onClick={() => setShowBookingModal(true)}
-                  className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-6 py-3 rounded-full font-medium transition-all shadow-lg hover:shadow-blue-500/20 flex items-center justify-center gap-2"
+                  className="w-full bg-[#e68217] hover:bg-orange-700 text-white px-6 py-3 rounded-full font-medium transition-all shadow-lg hover:shadow-blue-500/20 flex items-center justify-center gap-2"
                 >
                   <FiCalendar className="w-5 h-5" />
                   <span>Book Now</span>
