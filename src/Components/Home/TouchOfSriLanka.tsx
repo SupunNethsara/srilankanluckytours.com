@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { useState } from 'react';
+import { Link } from "react-router-dom";
 
 function TouchOfSriLanka() {
   const [showAll, setShowAll] = useState(true);
@@ -126,21 +127,24 @@ function TouchOfSriLanka() {
               />
 
               <div className="relative h-full flex flex-col justify-end p-5 z-20">
-                <motion.div
-                  className="transform transition-all duration-500 group-hover:-translate-y-1"
-                  initial={{ y: 10 }}
-                  whileHover={{ y: 0 }}
-                >
-                  <h3 className="text-xl font-bold text-white mb-2">{destination.name}</h3>
-                  <p className="text-gray-200 text-sm mb-4 line-clamp-2">{destination.description}</p>
-                  <motion.button
-                    className="px-4 py-1.5 backdrop-blur-sm bg-white/10 text-white rounded-full text-sm font-medium hover:bg-white hover:text-black transition-all duration-300"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
+                <Link to = "pakages">
+                  <motion.div
+                    className="transform transition-all duration-500 group-hover:-translate-y-1"
+                    initial={{ y: 10 }}
+                    whileHover={{ y: 0 }}
                   >
-                    Explore
-                  </motion.button>
-                </motion.div>
+                    <h3 className="text-xl font-bold text-white mb-2">{destination.name}</h3>
+                    <p className="text-gray-200 text-sm mb-4 line-clamp-2">{destination.description}</p>
+                    <motion.button
+                      className="px-4 py-1.5 backdrop-blur-sm bg-white/10 text-white rounded-full text-sm font-medium hover:bg-white hover:text-black transition-all duration-300"
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                    >
+                      Explore
+                    </motion.button>
+                  </motion.div>
+                </Link>
+
               </div>
 
               <div className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center bg-white/20 backdrop-blur-sm rounded-full text-white font-medium text-sm border border-white/30 transition-all duration-300 group-hover:bg-yellow-500/80 group-hover:border-yellow-400">

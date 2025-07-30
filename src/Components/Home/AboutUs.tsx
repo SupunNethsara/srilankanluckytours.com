@@ -18,7 +18,7 @@ function AboutUs() {
     },
   };
 
-  const item= {
+  const item = {
     hidden: { y: 40, opacity: 0 },
     visible: {
       y: 0,
@@ -192,15 +192,6 @@ function AboutUs() {
                 alt="Main tour guide"
                 className="w-full h-full object-cover"
               />
-              <motion.div
-                className="absolute bottom-6 left-1/2 transform -translate-x-1/2 bg-amber-[#e68217] text-white px-6 py-2 rounded-md shadow-lg"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4, duration: 0.6 }}
-              >
-                <p className="font-medium text-base">Since 2010</p>
-              </motion.div>
             </motion.div>
 
             <motion.div
