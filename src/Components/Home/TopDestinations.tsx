@@ -80,6 +80,7 @@ const TopDestinations = () => {
       rating: 4.8,
       price: 720,
       reviews: 698,
+      link:"NuwaraEliya",
       tags: [ "Colonial", "Popular"]
     },
     {

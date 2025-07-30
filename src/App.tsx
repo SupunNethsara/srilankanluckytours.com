@@ -17,6 +17,7 @@ import EllaLocation from "./Components/Locations/EllaLocation.tsx";
 import GalleFort from "./Components/Locations/GalleFort.tsx";
 import Ambuluwawa from "./Components/Locations/Ambuluwawa.tsx";
 import Kandy from "./Components/Locations/Kandy.tsx";
+import NuwaraEliya from "./Components/Locations/NuwaraEliya.tsx";
 
 
 
@@ -40,6 +41,7 @@ function App() {
         <Route path="GalleFort" element={<GalleFort/>}/>
         <Route path="Ambuluwawa" element={<Ambuluwawa/>}/>
         <Route path="Kandy" element={<Kandy/>}/>
+        <Route path="NuwaraEliya" element={<NuwaraEliya/>}/>
       </Route>
     </Routes>
   );
