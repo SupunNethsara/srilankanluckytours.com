@@ -91,10 +91,10 @@ const ContactJourney = () => {
                 <h3 className="text-base font-semibold text-white mb-1">Call Us</h3>
                 <p className="text-amber-100 text-xs mb-2">Available 24/7 for your inquiries</p>
                 <a
-                  href="tel:+94112345678"
+                  href="tel:+94703898521"
                   className="text-amber-300 text-sm font-medium hover:text-amber-400 transition-colors"
                 >
-                  +94 112 345 678
+                  +94 703 898 521
                 </a>
               </motion.div>
 
@@ -124,7 +124,7 @@ const ContactJourney = () => {
                 <h3 className="text-base font-semibold text-white mb-1">Visit Our Office</h3>
                 <p className="text-amber-100 text-xs mb-2">Meet us in person in Colombo</p>
                 <p className="text-amber-300 text-sm font-medium">
-                  123 Ocean Road, Colombo 03, Sri Lanka
+                  21 Hettiyawaththa, Abayawewa, Anuradhapura 50000
                 </p>
               </motion.div>
             </div>
