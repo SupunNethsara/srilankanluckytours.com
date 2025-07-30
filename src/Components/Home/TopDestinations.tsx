@@ -90,6 +90,7 @@ const TopDestinations = () => {
       rating: 4.9,
       price: 800,
       reviews: 1045,
+      link:"/tours/anuradapuratown",
       tags: [ "UNESCO", "Cultural", "Popular"]
     }
   ];
