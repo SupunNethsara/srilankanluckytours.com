@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useAnimation, type Variants } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import {Link} from "react-router-dom" ;
+
 
 function HomeHero() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -226,27 +226,26 @@ function HomeHero() {
               transition={{ delay: 0.4, duration: 0.8 }}
               className="flex flex-col sm:flex-row mt-8 gap-3 sm:gap-4"
             >
-              <Link to="pakages">
+
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className={`px-6 sm:px-7 md:px-8 py-3 md:py-4 bg-[#e68217] hover:bg-[#d9730d] text-white text-sm sm:text-base font-semibold rounded-full transition-all duration-300 shadow-lg flex items-center justify-center gap-2`}
+                  className={`px-3 sm:px-3 md:px-8 py-3 md:py-4 bg-[#e68217] hover:bg-[#d9730d] text-white text-sm sm:text-base font-semibold rounded-full transition-all duration-300 shadow-lg flex items-center justify-center gap-2`}
                 >
                   <span>{slides[activeSlide].buttonText}</span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-4 w-4 md:h-5 md:w-5"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="h-4 w-4 md:h-5 md:w-5"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
                 </motion.button>
-              </Link>
 
               <motion.a
                 href="https://youtu.be/KCn5Gc38oO4?si=2e_i5SQ89dH5bZP3"
