@@ -144,7 +144,7 @@ const GalleFort = () => {
     <div>
       <div className="bg-gradient-to-b from-gray-50 to-white">
         <div className="relative h-[80vh] overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent z-10" />
+            <div className="absolute inset-0 bg-black/50 z-10" />
           <img
             src="https://res.cloudinary.com/dd1wrgirm/image/upload/v1753160704/Gallefort_swtvae.jpg"
             alt="Galle Fort banner"

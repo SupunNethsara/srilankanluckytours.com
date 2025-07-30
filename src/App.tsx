@@ -15,6 +15,8 @@ import ArugamBayGallery from "./Components/Locations/ArugamBayGallery.tsx";
 import Willpattu from "./Components/Locations/Willpattu.tsx";
 import EllaLocation from "./Components/Locations/EllaLocation.tsx";
 import GalleFort from "./Components/Locations/GalleFort.tsx";
+import Ambuluwawa from "./Components/Locations/Ambuluwawa.tsx";
+import Kandy from "./Components/Locations/Kandy.tsx";
 
 
 
@@ -36,6 +38,8 @@ function App() {
         <Route path="Willpattu" element={<Willpattu />} />
         <Route path="Ella" element={<EllaLocation />} />
         <Route path="GalleFort" element={<GalleFort/>}/>
+        <Route path="Ambuluwawa" element={<Ambuluwawa/>}/>
+        <Route path="Kandy" element={<Kandy/>}/>
       </Route>
     </Routes>
   );

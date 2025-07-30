@@ -60,6 +60,7 @@ const TopDestinations = () => {
       rating: 4.9,
       price: 870,
       reviews: 1220,
+      link:"Ambuluwawa",
       tags: ["Adventure", "Popular", "Luxury"]
     },
     {
@@ -69,6 +70,7 @@ const TopDestinations = () => {
       rating: 4.7,
       price: 690,
       reviews: 940,
+      link:"Kandy",
       tags: ["Cultural", "UNESCO", "Popular"]
     },
     {
