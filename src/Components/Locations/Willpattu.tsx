@@ -25,8 +25,9 @@ const Willpattu = () => {
         ],
         images: [
             "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794807/IMG_1810_a0pxed.jpg",
-            "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794782/IMG_4220_migc39.jpg ",
-            "https://images.unsplash.com/photo-1550358864-518f202c02ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+            "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794813/IMG_4226_ywkcg6.jpg ",
+            "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794754/IMG_3429_vdpwvr.jpg" ,
+            "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753794715/IMG_0542_vmbfna.jpg"
         ],
         highlights: [
             "Sri Lanka's largest national park",

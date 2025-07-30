@@ -40,6 +40,7 @@ const TopDestinations = () => {
       rating: 4.7,
       price: 620,
       reviews: 543,
+      link: "Ella",
       tags: [ "Hiking", "Adventure"]
     },
     {
@@ -49,6 +50,7 @@ const TopDestinations = () => {
       rating: 4.6,
       price: 560,
       reviews: 798,
+      link:"GalleFort",
       tags: [ "UNESCO", "Cultural"]
     },
     {

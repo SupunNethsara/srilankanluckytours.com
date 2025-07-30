@@ -1,0 +1,410 @@
+import { useState, useEffect } from 'react';
+import { FiX, FiChevronLeft, FiChevronRight, FiMapPin, FiUsers, FiGlobe } from 'react-icons/fi';
+import { FaStar, FaMountain } from 'react-icons/fa';
+import { motion, AnimatePresence } from 'framer-motion';
+import Footer from "../Home/Fotter.tsx";
+import { GiWaterfall } from "react-icons/gi";
+
+const EllaLocation = () => {
+    const [activeIndex, setActiveIndex] = useState(0);
+    const [lightboxOpen, setLightboxOpen] = useState(false);
+    const [lightboxIndex, setLightboxIndex] = useState(0);
+    const [activeTab, setActiveTab] = useState<'overview' | 'itinerary'>('overview');
+
+    const locationData = {
+        name: "Ella",
+        title: "Sri Lanka's Mountain Paradise",
+        description: "Nestled in the misty hills of Sri Lanka's central highlands, Ella is a charming mountain town known for its breathtaking views, waterfalls, and hiking trails. This cool-climate retreat offers a perfect escape from the tropical heat.",
+        tagline: "Mountain Views • Waterfalls • Hiking Trails",
+        stats: [
+            { icon: <FiMapPin className="text-amber-500" />, label: "Elevation", value: "1,041 m (3,415 ft)" },
+            { icon: <FiUsers className="text-amber-500" />, label: "Best Season", value: "Year-round" },
+            { icon: <FiGlobe className="text-amber-500" />, label: "Famous For", value: "Nine Arch Bridge" },
+        ],
+        images: [
+            "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753768250/7355fb6a-4af9-43e0-9620-e49c961a6cbd_vkukdv.jpg",
+            "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753770803/0fdb695b-9f5f-4ce0-a8a6-0fbfd97ed5b3_q3tu62.jpg",
+            "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753251783/Ella_Travel_Guide__A_Detailed_Traveler_s_Guide_to_Ella_Sri_Lanka_b7hori.jpg",
+            "https://res.cloudinary.com/dd1wrgirm/image/upload/v1753160597/Nine_Arch_Bridge_-_Ella_Sri_Lanka_sytllv.jpg"
+        ],
+        highlights: [
+            "Iconic Nine Arch Bridge",
+            "Ella Rock hike with panoramic views",
+            "Ravana Falls and cave",
+            "Little Adam's Peak sunrise",
+            "Tea plantations and factories"
+        ],
+        itinerary: [
+            {
+                name: "Morning Exploration",
+                activities: [
+                    { icon: <FaMountain />, title: "Little Adam's Peak", description: "Sunrise hike with stunning valley views" },
+                    { icon: <GiWaterfall />, title: "Ravana Falls", description: "Visit the famous waterfall and cave" }
+                ]
+            },
+            {
+                name: "Afternoon Adventure",
+                activities: [
+                    { icon: <FiUsers />, title: "Nine Arch Bridge", description: "Walk the historic railway bridge" },
+                    { icon: <FiGlobe />, title: "Tea Factory Tour", description: "Learn about Ceylon tea production" }
+                ]
+            }
+        ],
+        mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126319.156395518!2d81.000321!3d6.850377!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae4659527f34029%3A0x39a1bc2d4a1e1e1e!2sElla%2C%20Sri%20Lanka!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus"
+    };
+
+    const openLightbox = (index: number) => {
+        setLightboxIndex(index);
+        setLightboxOpen(true);
+        document.body.style.overflow = 'hidden';
+    };
+
+    const closeLightbox = () => {
+        setLightboxOpen(false);
+        document.body.style.overflow = 'auto';
+    };
+
+    const navigateGallery = (direction: 'prev' | 'next') => {
+        if (direction === 'prev') {
+            setActiveIndex(prev => (prev === 0 ? locationData.images.length - 1 : prev - 1));
+        } else {
+            setActiveIndex(prev => (prev === locationData.images.length - 1 ? 0 : prev + 1));
+        }
+    };
+
+    const navigateLightbox = (direction: 'prev' | 'next') => {
+        if (direction === 'prev') {
+            setLightboxIndex(prev => (prev === 0 ? locationData.images.length - 1 : prev - 1));
+        } else {
+            setLightboxIndex(prev => (prev === locationData.images.length - 1 ? 0 : prev + 1));
+        }
+    };
+
+    useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (lightboxOpen) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') navigateLightbox('prev');
+                if (e.key === 'ArrowRight') navigateLightbox('next');
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [lightboxOpen]);
+
+    return (
+        <div>
+            <div className="bg-gradient-to-b from-gray-50 to-white">
+                <div className="relative h-[80vh] overflow-hidden">
+                    <div className="absolute inset-0 bg-black/50 z-10" />
+                    <img
+                        src='https://res.cloudinary.com/dd1wrgirm/image/upload/v1753156143/greenature_oua8zk.jpg'
+                        alt='Ella banner'
+                        className="w-full h-full object-cover"
+                    />
+                    <div className="absolute bottom-0 left-0 right-0 z-20 pb-16 px-8 text-center">
+                        <motion.h1
+                            initial={{ y: 50, opacity: 0 }}
+                            animate={{ y: 0, opacity: 1 }}
+                            transition={{ duration: 0.8 }}
+                            className="text-5xl md:text-7xl font-bold text-white mb-4"
+                        >
+                            {locationData.name}
+                        </motion.h1>
+                        <motion.p
+                            initial={{ y: 30, opacity: 0 }}
+                            animate={{ y: 0, opacity: 1 }}
+                            transition={{ duration: 0.8, delay: 0.2 }}
+                            className="text-xl text-white/90 max-w-3xl mx-auto mb-6"
+                        >
+                            {locationData.tagline}
+                        </motion.p>
+
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.4 }}
+                            className="text-white/80 text-md max-w-3xl mx-auto leading-relaxed space-y-2"
+                        >
+                            <p>
+                                Discover the cool mountain air, stunning viewpoints, and colonial charm of Sri Lanka's most picturesque hill country town.
+                            </p>
+                        </motion.div>
+                    </div>
+                </div>
+
+                <div className="max-w-7xl mx-auto px-6 py-16">
+                    <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6 }}
+                        viewport={{ once: true }}
+                        className="text-center mb-16"
+                    >
+                        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Discover Ella</h2>
+                        <p className="text-lg text-gray-600 max-w-3xl mx-auto">{locationData.description}</p>
+                    </motion.div>
+
+                    <div className="flex justify-center mb-12">
+                        <div className="inline-flex bg-gray-100 rounded-full p-1">
+                            <button
+                                onClick={() => setActiveTab('overview')}
+                                className={`px-6 py-2 rounded-full transition-colors ${activeTab === 'overview' ? 'bg-amber-500 text-white' : 'text-gray-700 hover:bg-gray-200'}`}
+                            >
+                                Overview
+                            </button>
+                            <button
+                                onClick={() => setActiveTab('itinerary')}
+                                className={`px-6 py-2 rounded-full transition-colors ${activeTab === 'itinerary' ? 'bg-amber-500 text-white' : 'text-gray-700 hover:bg-gray-200'}`}
+                            >
+                                Itinerary
+                            </button>
+                        </div>
+                    </div>
+
+                    <AnimatePresence mode="wait">
+                        {activeTab === 'overview' && (
+                            <motion.div
+                                key="overview"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -20 }}
+                                transition={{ duration: 0.3 }}
+                            >
+                                <section className="mb-20">
+                                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                                        <div className="lg:col-span-2">
+                                            <div className="relative rounded-3xl overflow-hidden shadow-2xl h-[500px]">
+                                                <img
+                                                    src={locationData.images[activeIndex]}
+                                                    alt={`${locationData.name} view ${activeIndex + 1}`}
+                                                    className="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform duration-500"
+                                                    onClick={() => openLightbox(activeIndex)}
+                                                />
+                                                <div className="absolute bottom-6 left-0 right-0 flex justify-center gap-2">
+                                                    {locationData.images.map((_, idx) => (
+                                                        <button
+                                                            key={idx}
+                                                            onClick={() => setActiveIndex(idx)}
+                                                            className={`w-3 h-3 rounded-full transition-all ${idx === activeIndex ? 'bg-amber-500 w-6' : 'bg-white/50'}`}
+                                                            aria-label={`View image ${idx + 1}`}
+                                                        />
+                                                    ))}
+                                                </div>
+                                                <button
+                                                    onClick={() => navigateGallery('prev')}
+                                                    className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 p-2 rounded-full shadow-lg hover:bg-white transition-colors"
+                                                >
+                                                    <FiChevronLeft className="w-6 h-6 text-gray-800" />
+                                                </button>
+                                                <button
+                                                    onClick={() => navigateGallery('next')}
+                                                    className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 p-2 rounded-full shadow-lg hover:bg-white transition-colors"
+                                                >
+                                                    <FiChevronRight className="w-6 h-6 text-gray-800" />
+                                                </button>
+                                            </div>
+
+                                            <div className="mt-6 grid grid-cols-4 gap-4">
+                                                {locationData.images.map((img, idx) => (
+                                                    <div
+                                                        key={idx}
+                                                        className={`relative rounded-xl overflow-hidden cursor-pointer transition-all ${idx === activeIndex ? 'ring-4 ring-amber-500' : 'hover:ring-2 hover:ring-amber-300'}`}
+                                                        onClick={() => setActiveIndex(idx)}
+                                                    >
+                                                        <img
+                                                            src={img}
+                                                            alt={`Thumbnail ${idx + 1}`}
+                                                            className="w-full h-24 object-cover"
+                                                        />
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+
+                                        <div className="space-y-6">
+                                            <motion.div
+                                                initial={{ x: 30, opacity: 0 }}
+                                                whileInView={{ x: 0, opacity: 1 }}
+                                                transition={{ duration: 0.6 }}
+                                                viewport={{ once: true }}
+                                                className="bg-white p-6 rounded-2xl shadow-xl border border-gray-100"
+                                            >
+                                                <h3 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                                                    <FiMapPin className="text-amber-500" />
+                                                    {locationData.name} At a Glance
+                                                </h3>
+                                                <div className="grid grid-cols-2 gap-4">
+                                                    {locationData.stats.map((stat, idx) => (
+                                                        <div key={idx} className="flex items-center gap-3">
+                                                            <div className="p-2 bg-amber-50 rounded-full">
+                                                                {stat.icon}
+                                                            </div>
+                                                            <div>
+                                                                <p className="text-sm text-gray-500">{stat.label}</p>
+                                                                <p className="font-medium text-gray-900">{stat.value}</p>
+                                                            </div>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </motion.div>
+
+                                            <motion.div
+                                                initial={{ y: 30, opacity: 0 }}
+                                                whileInView={{ y: 0, opacity: 1 }}
+                                                transition={{ duration: 0.6 }}
+                                                viewport={{ once: true }}
+                                                className="bg-gradient-to-r from-amber-500 to-amber-600 p-8 rounded-3xl shadow-2xl"
+                                            >
+                                                <h3 className="text-3xl font-bold text-white mb-6">Must-See Highlights</h3>
+                                                <ul className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                    {locationData.highlights.map((highlight, idx) => (
+                                                        <li key={idx} className="flex items-start gap-3">
+                                                            <div className="flex-shrink-0 mt-1 text-white">
+                                                                <FaStar className="text-xl" />
+                                                            </div>
+                                                            <p className="text-white/90 text-lg">{highlight}</p>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </motion.div>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <section className="mb-20">
+                                    <motion.div
+                                        initial={{ y: 30, opacity: 0 }}
+                                        whileInView={{ y: 0, opacity: 1 }}
+                                        transition={{ duration: 0.6 }}
+                                        viewport={{ once: true }}
+                                        className="rounded-3xl overflow-hidden shadow-2xl h-[500px] relative"
+                                    >
+                                        <iframe
+                                            src={locationData.mapEmbedUrl}
+                                            width="100%"
+                                            height="100%"
+                                            style={{ border: 0 }}
+                                            allowFullScreen
+                                            loading="lazy"
+                                            referrerPolicy="no-referrer-when-downgrade"
+                                            className="absolute inset-0"
+                                        />
+                                        <div className="absolute bottom-6 left-6 bg-white px-4 py-2 rounded-full shadow-lg">
+                                            <span className="font-medium text-gray-800">Explore {locationData.name} on Map</span>
+                                        </div>
+                                    </motion.div>
+                                </section>
+                            </motion.div>
+                        )}
+
+                        {activeTab === 'itinerary' && (
+                            <motion.div
+                                key="itinerary"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -20 }}
+                                transition={{ duration: 0.3 }}
+                            >
+                                <div className="bg-white rounded-xl shadow-sm p-8 border border-gray-100 mb-12">
+                                    <h3 className="text-3xl font-bold text-gray-900 mb-6">Suggested Itinerary</h3>
+                                    <div className="space-y-8">
+                                        {locationData.itinerary.map((day, index) => (
+                                            <div key={index} className="bg-gray-50 p-6 rounded-lg">
+                                                <h4 className="text-xl font-bold text-gray-900 mb-4">{day.name}</h4>
+                                                <div className="space-y-4">
+                                                    {day.activities.map((activity, idx) => (
+                                                        <div key={idx} className="flex items-center gap-4">
+                                                            <div className="flex-shrink-0 p-3 bg-amber-100 rounded-full text-amber-600">
+                                                                {activity.icon}
+                                                            </div>
+                                                            <div>
+                                                                <p className="font-medium text-gray-900">{activity.title}</p>
+                                                                <p className="text-gray-600">{activity.description}</p>
+                                                            </div>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+
+                    <div className="bg-gradient-to-r from-amber-500 to-amber-600 py-20 rounded-3xl mt-20">
+                        <div className="max-w-4xl mx-auto px-6 text-center">
+                            <motion.h2
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.6 }}
+                                viewport={{ once: true }}
+                                className="text-3xl md:text-4xl font-bold text-white mb-6"
+                            >
+                                Ready to Explore Ella?
+                            </motion.h2>
+                            <motion.p
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.6, delay: 0.1 }}
+                                viewport={{ once: true }}
+                                className="text-xl text-white/90 mb-8 max-w-2xl mx-auto"
+                            >
+                                Plan your mountain getaway to Sri Lanka's most scenic hill country destination.
+                            </motion.p>
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.6, delay: 0.2 }}
+                                viewport={{ once: true }}
+                                className="flex flex-col sm:flex-row justify-center gap-4"
+                            >
+                                <button className="px-8 py-4 bg-white text-amber-600 font-bold rounded-full hover:bg-gray-100 transition-colors shadow-lg">
+                                    Contact Us
+                                </button>
+                                <button className="px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white/10 transition-colors">
+                                    More Information
+                                </button>
+                            </motion.div>
+                        </div>
+                    </div>
+                </div>
+
+                {lightboxOpen && (
+                    <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
+                        <button
+                            onClick={closeLightbox}
+                            className="absolute top-6 right-6 text-white hover:text-amber-400 transition-colors"
+                        >
+                            <FiX className="w-8 h-8" />
+                        </button>
+                        <button
+                            onClick={() => navigateLightbox('prev')}
+                            className="absolute left-6 top-1/2 -translate-y-1/2 text-white hover:text-amber-400 transition-colors"
+                        >
+                            <FiChevronLeft className="w-10 h-10" />
+                        </button>
+                        <div className="max-w-6xl max-h-[90vh]">
+                            <img
+                                src={locationData.images[lightboxIndex]}
+                                alt="Enlarged view"
+                                className="max-w-full max-h-[90vh] object-contain"
+                            />
+                        </div>
+                        <button
+                            onClick={() => navigateLightbox('next')}
+                            className="absolute right-6 top-1/2 -translate-y-1/2 text-white hover:text-amber-400 transition-colors"
+                        >
+                            <FiChevronRight className="w-10 h-10" />
+                        </button>
+                    </div>
+                )}
+            </div>
+            <Footer />
+        </div>
+    );
+};
+
+export default EllaLocation;
