@@ -4,6 +4,7 @@ import { FaStar , FaTree } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GiElephant } from "react-icons/gi";
 import Footer from "../Home/Fotter.tsx";
+import { Link } from "react-router-dom";
 
 const Willpattu = () => {
     const [activeIndex, setActiveIndex] = useState(0);
@@ -388,9 +389,11 @@ const Willpattu = () => {
                                 <button className="px-8 py-4 bg-white text-amber-600 font-bold rounded-full hover:bg-gray-100 transition-colors shadow-lg">
                                     Book Now
                                 </button>
-                                <button className="px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white/10 transition-colors">
-                                    Contact Us
+                              <Link to="/Contact">
+                                <button className="px-8 py-4 bg-white text-amber-600 font-bold rounded-full hover:bg-gray-100 transition-colors shadow-lg">
+                                  Contact Us
                                 </button>
+                              </Link>
                             </motion.div>
                         </div>
                     </div>
