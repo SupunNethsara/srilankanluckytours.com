@@ -42,6 +42,30 @@ const BookingModal = ({ isOpen, onClose, onSubmit }: BookingModalProps) => {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+        
+        // Basic form validation
+        if (!bookingForm.name.trim() || !bookingForm.email.trim() || !bookingForm.mobile.trim() || 
+            !bookingForm.country.trim() || !bookingForm.travelDate || !bookingForm.departureDate) {
+            alert('Please fill in all required fields.');
+            return;
+        }
+        
+        // Validate dates
+        const travelDate = new Date(bookingForm.travelDate);
+        const departureDate = new Date(bookingForm.departureDate);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        
+        if (travelDate < today) {
+            alert('Travel date cannot be in the past.');
+            return;
+        }
+        
+        if (departureDate <= travelDate) {
+            alert('Departure date must be after travel date.');
+            return;
+        }
+        
         onSubmit(bookingForm);
     };
 
