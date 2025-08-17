@@ -31,7 +31,8 @@ function Navbar() {
   };
 
   const handleSubmitBooking = async (formData: any) => {
-    try {=
+    try {
+      // Validate environment variables
       const serviceId = 'service_07am048';
       const templateId = 'template_xddgudn';
       const publicKey = 'frZO0QV8Sk1jXhFDo';
