@@ -31,8 +31,20 @@ function Navbar() {
   };
 
   const handleSubmitBooking = async (formData: any) => {
-    try {
+    try {=
+      const serviceId = 'service_07am048';
+      const templateId = 'template_xddgudn';
+      const publicKey = 'frZO0QV8Sk1jXhFDo';
+
+      if (!serviceId || !templateId || !publicKey) {
+        console.error('EmailJS configuration missing. Please check environment variables.');
+        alert('Email service is not configured. Please contact the administrator.');
+        return;
+      }
+
       const templateParams = {
+        to_name: 'Luckya Tours Team',
+        from_name: formData.name,
         customer_name: formData.name,
         customer_email: formData.email,
         customer_phone: formData.mobile,
@@ -41,24 +53,33 @@ function Navbar() {
         departure_date: formData.departureDate,
         adults: formData.adults,
         children: formData.children,
-        message: formData.message,
-        submitted_at: new Date().toLocaleString()
+        message: formData.message || 'No additional message provided',
+        submitted_at: new Date().toLocaleString(),
+        reply_to: formData.email,
+        subject: `New Booking Request from ${formData.name}`
       };
 
+      console.log('Sending booking request...', templateParams);
+
       const response = await emailjs.send(
-        '',
-        '',
+        serviceId,
+        templateId,
         templateParams,
-        ''
+        publicKey
       );
 
       console.log('Email successfully sent!', response);
       setShowBookingModal(false);
       setShowToast(true);
-      window.location.reload();
+
+      // Reset form by reloading - consider using state reset instead in production
+      setTimeout(() => {
+        window.location.reload();
+      }, 2000);
 
     } catch (error) {
       console.error('Failed to send email:', error);
+      alert('Failed to send booking request. Please try again or contact us directly.');
     }
   };
   useEffect(() => {
